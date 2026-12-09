@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery section — 3 designs · Wallaya Residence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+body { background: var(--ivory); }
+.sec { padding: 72px 32px 112px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 72px; }
+header img { height: 40px; width: auto; }
+.intro { display: flex; flex-direction: column; gap: 16px; max-width: 640px; margin-bottom: 48px; }
+.intro p.lead { margin: 0; font-size: 16px; line-height: 1.7; color: var(--graphite); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.card { display: flex; flex-direction: column; gap: 18px; text-decoration: none; color: var(--onyx); }
+.card .ph { overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 3; }
+.card img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.card:hover img { transform: scale(1.05); }
+.card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--linen); padding-bottom: 14px; }
+.card b { font-family: var(--display); font-weight: 400; font-size: 26px; }
+.card .row span { font-size: 13px; color: var(--stone); }
+.card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--graphite); }
+</style>
+</head>
+<body>
+<section class="sec">
+  <div class="wrap">
+    <header>
+      <img src="img/logo-dark.png" alt="Wallaya Residence Nai Harn">
+      <a href="../" style="font-size:14px">Back to the site</a>
+    </header>
+    <div class="intro">
+      <p class="eyebrow">Gallery section</p>
+      <h1 class="h2">Three directions, <em>one residence.</em></h1>
+      <p class="lead">Each design is a working gallery section built with Wallaya renders, show-unit photos and floor plans. Open one to try it.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="a-bento.html">
+        <span class="ph"><img src="img/balcony.jpg" alt=""></span>
+        <span class="row"><b>A — Bento grid</b><span>Light</span></span>
+        <p>Mixed-size grid with category filters. Click any tile to open a full-screen viewer with arrows and thumbnails.</p>
+      </a>
+      <a class="card" href="b-cinematic.html">
+        <span class="ph"><img src="img/pool.jpg" alt=""></span>
+        <span class="row"><b>B — Cinematic slider</b><span>Dark</span></span>
+        <p>Large auto-playing slideshow with crossfades, chapter list, progress bars and a thumbnail rail.</p>
+      </a>
+      <a class="card" href="c-index.html">
+        <span class="ph"><img src="img/deck.jpg" alt=""></span>
+        <span class="row"><b>C — Scene index</b><span>Sand</span></span>
+        <p>Numbered list of scenes beside a large image, with a switch to a contact-sheet grid.</p>
+      </a>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallaya Residence Nai Harn — Slow Living, Refined</title>
+  <meta name="description" content="Wallaya Residence Nai Harn: 285 residences in three 7-storey buildings, 5 minutes from Nai Harn and Rawai beaches, Phuket. Studios to 3 bedrooms by Wallaya Villas Developments.">
+  <link rel="icon" href="../assets/brand/symbol.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__left">
+      <button class="pill pill--line" type="button" data-menu-open aria-expanded="false" aria-controls="menu">
+        <span class="bars" aria-hidden="true"><i></i><i></i></span> Menu
+      </button>
+    </div>
+    <a class="brand" href="#top" aria-label="Wallaya Residence Nai Harn, home">
+      <img src="../assets/brand/logo-stacked-light.png" alt="">
+    </a>
+    <div class="header__right">
+      <!-- TODO: replace with the real sales phone -->
+      <a class="header__link header__phone" href="https://wa.me/66955508761" target="_blank" rel="noopener">+66 95 550 8761</a>
+      <a class="pill pill--gold header__contact" href="#contact" data-contact-open aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H8l-4 3v-3a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Contact us</span></a>
+    </div>
+  </header>
+
+  <!-- Contact drawer (slides in from the right): choose an option, then a short form -->
+  <dialog class="drawer" data-drawer aria-labelledby="drawer-title">
+    <div class="drawer__panel">
+      <div class="drawer__top">
+        <button type="button" class="drawer__back" data-drawer-back hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All options</button>
+        <p class="drawer__brand" data-drawer-brand>Wallaya Residence</p>
+        <button type="button" class="drawer__close" data-drawer-close aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+
+      <div class="drawer__view" data-view="menu">
+        <div class="drawer__intro">
+          <h2 id="drawer-title">How can we help?</h2>
+          <p>Pick the easiest way for you to reach our sales team.</p>
+        </div>
+        <div class="drawer__opts">
+          <a class="opt" href="https://wa.me/66955508761" target="_blank" rel="noopener">
+            <span class="opt__icon opt__icon--green"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H8l-4 3v-3a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+            <span class="opt__text"><b>Chat on WhatsApp</b><span>+66 95 550 8761</span></span><svg class="opt__go" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button type="button" class="opt" data-drawer-go="call">
+            <span class="opt__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3l1.5 4-2 1.2a10 10 0 0 0 4.3 4.3L13 10.5l4 1.5v3a2 2 0 0 1-2 2A14 14 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+            <span class="opt__text"><b>Request a call back</b><span>Leave your number, we call you</span></span><svg class="opt__go" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="opt" data-drawer-go="visit">
+            <span class="opt__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9L10 3.5 16.5 9v7.5h-4.5v-4.5H8v4.5H3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+            <span class="opt__text"><b>Book a show-unit visit</b><span>See a finished residence in Nai Harn</span></span><svg class="opt__go" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <form class="drawer__view drawer__form" data-view="form" data-drawer-form hidden>
+        <div class="drawer__intro">
+          <h2 data-form-title tabindex="-1">Request a call back</h2>
+          <p data-form-text>Leave your number and the best time to call.</p>
+        </div>
+        <label class="drawer__field"><span>Name</span><input name="name" autocomplete="name" placeholder="Your name" required></label>
+        <label class="drawer__field"><span>Phone or WhatsApp</span><input name="phone" type="tel" autocomplete="tel" placeholder="+66" required></label>
+        <fieldset class="drawer__types" data-picks>
+          <legend data-pick-label>Best time to call</legend>
+        </fieldset>
+        <button class="drawer__send" type="submit" data-form-cta>Request a call back</button>
+        <p class="drawer__note">Your request opens in WhatsApp, ready to send to our sales team.</p>
+      </form>
+
+      <div class="drawer__view drawer__done" data-view="done" hidden>
+        <span class="drawer__tick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2 tabindex="-1" data-done-title>Thank you</h2>
+        <p data-done-text>Your request is ready in WhatsApp. Press send there and our sales team will get back to you.</p>
+      </div>
+
+      <div class="drawer__card">
+        <img src="../assets/img/showunit-LW200826.jpg" alt="" loading="lazy">
+        <p><b>Show unit open for visits</b>Studios from ฿4.5M, leasehold.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fullscreen menu -->
+  <div class="menu" id="menu" hidden>
+    <div class="menu__media" aria-hidden="true"><img data-menu-img src="../assets/img/exterior-2.jpg" alt=""></div>
+    <div class="menu__panel">
+      <button class="circle circle--sm menu__close" type="button" data-menu-close aria-label="Close menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <nav aria-label="Main">
+        <ol class="menu__nav">
+          <li><a href="#about" data-img="../assets/img/exterior-4.jpg"><span>01</span>The project</a></li>
+          <li><a href="#location" data-img="../assets/img/exterior-8.jpg"><span>02</span>Location</a></li>
+          <li><a href="#amenities" data-img="../assets/img/exterior-3.jpg"><span>03</span>Amenities</a></li>
+          <li><a href="#interior" data-img="../assets/img/showunit-LW200850.jpg"><span>04</span>Interior</a></li>
+          <li><a href="#masterplan" data-img="../assets/img/exterior-7.jpg"><span>05</span>Masterplan</a></li>
+          <li><a href="#residences" data-img="../assets/img/showunit-LW200961.jpg"><span>06</span>Residences</a></li>
+          <li><a href="#payment" data-img="../assets/img/exterior-1.jpg"><span>07</span>Payment plan</a></li>
+          <li><a href="#construction" data-img="../assets/img/exterior-6.jpg"><span>08</span>Construction</a></li>
+          <li><a href="#contact" data-img="../assets/img/showunit-LW200877.jpg"><span>09</span>Contacts</a></li>
+        </ol>
+      </nav>
+      <div class="menu__foot">
+        <a class="phone" href="https://wa.me/66955508761" target="_blank" rel="noopener">+66 95 550 8761</a>
+        <p class="caps muted">Sales gallery · Nai Harn, Phuket</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- 1. Hero -->
+    <section class="hero dark" id="top" data-hero aria-roledescription="carousel" aria-label="Wallaya Residence images">
+      <div class="hero__media" data-parallax="0.25">
+        <img class="hero__slide is-active" src="../assets/img/exterior-2.jpg" alt="Wallaya Residence Nai Harn: buildings around the main swimming pool" fetchpriority="high">
+        <img class="hero__slide" src="../assets/img/hero-studio.jpg" alt="Studio show unit: bed, TV wall and breakfast bar facing the garden" aria-hidden="true" loading="lazy">
+        <img class="hero__slide" src="../assets/img/hero-balcony.jpg" alt="Balcony with a table for two above the tropical garden" aria-hidden="true" loading="lazy">
+        <img class="hero__slide" data-shade="strong" src="../assets/img/hero-kitchen.jpg" alt="Kitchen with breakfast bar and lit display shelves" aria-hidden="true" loading="lazy">
+        <img class="hero__slide" data-shade="strong" src="../assets/img/hero-living.jpg" alt="Living room with a curved sofa, TV wall and open kitchen beyond" aria-hidden="true" loading="lazy">
+        <img class="hero__slide" src="../assets/img/location/nai-harn-beach.jpg" alt="Nai Harn Beach, a short drive away" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <h1 class="hero__title">
+        <span class="hero__line"><span>Wallaya Residence</span></span>
+        <span class="hero__line hero__line--2"><span class="hero__place">Nai Harn</span></span>
+      </h1>
+      <div class="hero__controls">
+        <div class="hero__tabs" role="tablist" aria-label="Hero images">
+          <button type="button" role="tab" aria-selected="true" aria-label="Image 1 of 6: The main pool" data-hero-tab="0"><span class="hero__bar"><i></i></span><span class="hero__label">The main pool</span></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Image 2 of 6: Studio living" data-hero-tab="1" tabindex="-1"><span class="hero__bar"><i></i></span><span class="hero__label">Studio living</span></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Image 3 of 6: Garden balcony" data-hero-tab="2" tabindex="-1"><span class="hero__bar"><i></i></span><span class="hero__label">Garden balcony</span></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Image 4 of 6: Kitchen and bar" data-hero-tab="3" tabindex="-1"><span class="hero__bar"><i></i></span><span class="hero__label">Kitchen and bar</span></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Image 5 of 6: Living room" data-hero-tab="4" tabindex="-1"><span class="hero__bar"><i></i></span><span class="hero__label">Living room</span></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Image 6 of 6: Nai Harn Beach" data-hero-tab="5" tabindex="-1"><span class="hero__bar"><i></i></span><span class="hero__label">Nai Harn Beach</span></button>
+        </div>
+        <div class="hero__nav">
+          <p class="hero__count" aria-hidden="true"><b data-hero-num>01</b> / 06</p>
+          <button type="button" class="hero__btn" data-hero-pause aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5l9 5.5-9 5.5z" fill="currentColor"/></svg></button>
+          <button type="button" class="hero__btn" data-hero-prev aria-label="Previous image"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="hero__btn" data-hero-next aria-label="Next image"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Intro (ring portrait) -->
+    <section class="intro dark" id="about">
+      <div class="intro__inner">
+        <div class="intro__portrait reveal">
+          <span class="intro__ring" aria-hidden="true"></span>
+          <img loading="lazy" src="../assets/img/exterior-4.jpg" alt="Balconies wrapped in tropical greenery">
+          <p class="intro__badge"><b>5</b><span>min to<br>Nai Harn Beach</span></p>
+        </div>
+        <div class="intro__text">
+          <p class="intro__label reveal"><img src="../assets/brand/symbol.png" alt="">Wallaya Residence</p>
+          <h2 class="intro__title reveal">Slow-living residences wrapped around <span class="gold">one tropical garden</span></h2>
+          <p class="intro__body reveal">Studios to three-bedroom residences in three seven-storey buildings, with a 32-metre pool, rooftop yoga and a spa, on Phuket's quiet southern tip.</p>
+          <div class="intro__btns reveal">
+            <a class="btn-solid" href="#residences">View residences</a>
+            <a class="btn-line" href="#concept">Our concept</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Calm architecture: expanding panels -->
+    <section class="trip dark" data-panels>
+      <div class="trip__head">
+        <p class="trip__label reveal">Architecture</p>
+        <h2 class="trip__script reveal">Calm architecture</h2>
+        <p class="trip__lead reveal">Choose a view to see how the buildings, water and gardens come together.</p>
+      </div>
+      <div class="trip__panels reveal">
+        <button type="button" class="pan" aria-expanded="false" data-pan>
+          <img loading="lazy" src="../assets/img/exterior-6.jpg" alt="">
+          <span class="pan__shade" aria-hidden="true"></span>
+          <span class="pan__open"><span class="pan__num">01</span><span class="pan__title">Gardens from above</span><span class="pan__text">Curving paths, lawns and pools weave between the three buildings.</span></span>
+          <span class="pan__closed" aria-hidden="true"><span class="pan__vert">Gardens from above</span><span class="pan__num">01</span></span>
+        </button>
+        <button type="button" class="pan is-open" aria-expanded="true" data-pan>
+          <img loading="lazy" src="../assets/img/exterior-5.jpg" alt="">
+          <span class="pan__shade" aria-hidden="true"></span>
+          <span class="pan__open"><span class="pan__num">02</span><span class="pan__title">Water at the centre</span><span class="pan__text">A 32-metre pool framed by timber decks and tropical planting.</span></span>
+          <span class="pan__closed" aria-hidden="true"><span class="pan__vert">Water at the centre</span><span class="pan__num">02</span></span>
+        </button>
+        <button type="button" class="pan" aria-expanded="false" data-pan>
+          <img loading="lazy" src="../assets/img/exterior-8.jpg" alt="">
+          <span class="pan__shade" aria-hidden="true"></span>
+          <span class="pan__open"><span class="pan__num">03</span><span class="pan__title">Layered balconies</span><span class="pan__text">Deep balconies give every home its own outdoor room above the garden.</span></span>
+          <span class="pan__closed" aria-hidden="true"><span class="pan__vert">Layered balconies</span><span class="pan__num">03</span></span>
+        </button>
+        <button type="button" class="pan" aria-expanded="false" data-pan>
+          <img loading="lazy" src="../assets/img/exterior-1.jpg" alt="">
+          <span class="pan__shade" aria-hidden="true"></span>
+          <span class="pan__open"><span class="pan__num">04</span><span class="pan__title">One shared courtyard</span><span class="pan__text">Buildings A, B and C open onto a single landscaped garden.</span></span>
+          <span class="pan__closed" aria-hidden="true"><span class="pan__vert">One shared courtyard</span><span class="pan__num">04</span></span>
+        </button>
+      </div>
+      <div class="trip__cta"><a class="pill pill--outline-gold" href="#concept">Learn more</a></div>
+    </section>
+
+    <!-- 4. Statement over dark image -->
+    <section class="statement dark">
+      <div class="statement__bg" data-parallax="0.2"><img loading="lazy" src="../assets/img/exterior-8.jpg" alt=""></div>
+      <h2 class="display center reveal">Life <br><span class="gold">between the beaches</span><br><span class="gold">and</span> the green hills <br>of Phuket</h2>
+      <a class="pill pill--outline-gold reveal" href="#location">Go to location</a>
+    </section>
+
+    <!-- 5. Location: sights with travel time -->
+    <section class="sights" id="location" data-sights>
+      <div class="sights__media">
+        <img data-sight-img src="../assets/img/location/nai-harn-beach.jpg" alt="Nai Harn Beach, Phuket">
+        <div class="sights__shade" aria-hidden="true"></div>
+      </div>
+      <p class="sights__ghost" aria-hidden="true">Nearby<span class="script">places</span></p>
+      <div class="sights__text">
+        <h2 class="display-s" data-sight-name>Nai Harn<br>Beach</h2>
+        <p class="caps body" data-sight-text>One of Phuket's most loved bays: soft sand, calm turquoise water and green headlands for slow mornings.</p>
+      </div>
+      <div class="sights__bar blush">
+        <div class="sights__time"><b data-sight-min>5</b><span>min</span></div>
+        <ul class="sights__list" role="tablist" aria-label="Nearby places">
+          <li><button type="button" role="tab" aria-selected="true" data-min="5" data-img="../assets/img/location/nai-harn-beach.jpg" data-name="Nai Harn<br>Beach" data-text="One of Phuket's most loved bays: soft sand, calm turquoise water and green headlands for slow mornings."><img src="../assets/img/location/thumb-nai-harn-beach.jpg" alt=""><span>Nai Harn Beach</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-min="7" data-pos="center 78%" data-img="../assets/img/location/yanui-beach.jpg" data-name="Yanui<br>Beach" data-text="A tiny cove between the hills, with clear water for snorkelling and golden light in the late afternoon."><img src="../assets/img/location/thumb-yanui-beach.jpg" alt=""><span>Yanui Beach</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-min="10" data-img="../assets/img/location/promthep-cape.jpg" data-name="Promthep<br>Cape" data-text="Phuket's famous sunset viewpoint over the Andaman Sea, ten minutes away."><img src="../assets/img/location/thumb-promthep-cape.jpg" alt=""><span>Promthep Cape</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false" data-min="15" data-img="../assets/img/location/kata-beach.jpg" data-name="Kata<br>Beach" data-text="Surf in the monsoon, swim in the dry season, with cafés and restaurants along the bay."><img src="../assets/img/location/thumb-kata-beach.jpg" alt=""><span>Kata Beach</span></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Amenities slider -->
+    <section class="amen blush" id="amenities" data-slider>
+      <h2 class="display center amen__title reveal">Wallaya Residence <br><span class="gold">has everything</span> to let you <br>slow down <span class="gold">and enjoy</span> <br>the company of those you love</h2>
+      <div class="amen__stage">
+        <div class="amen__media">
+          <img class="is-active" src="../assets/img/exterior-3.jpg" alt="Wallaya Residence main pool with sun loungers">
+          <img loading="lazy" src="../assets/img/amenities/yoga.jpg" alt="Yoga on a wooden deck by the sea">
+          <img loading="lazy" src="../assets/img/amenities/spa.jpg" alt="Open-air spa pavilion with a massage table">
+          <img loading="lazy" src="../assets/img/amenities/dining.jpg" alt="Restaurant terrace with rattan chairs and tropical greenery">
+          <span class="amen__count"><b data-slide-num>01</b> / 04</span>
+        </div>
+        <div class="amen__panel">
+          <article class="is-active"><h3 class="script">32-metre pool</h3><p class="caps body">Swim lengths under the palms or float the afternoon away. A 32 × 10 m pool and a lagoon-style children's pool sit at the heart of the garden.</p></article>
+          <article><h3 class="script">Rooftop yoga</h3><p class="caps body">Mornings begin on the rooftop with yoga and meditation, looking out to the sea and the green hills of the south.</p></article>
+          <article><h3 class="script">Spa &amp; fitness</h3><p class="caps body">Keep your routine at the fitness club, then unwind at the spa. Everything you need, a few steps from your door.</p></article>
+          <article><h3 class="script">Dining terrace</h3><p class="caps body">A restaurant terrace overlooks the inner courtyard, with a quiet coworking space and a kids club close by.</p></article>
+          <div class="arrows">
+            <button class="circle circle--sm" type="button" data-prev aria-label="Previous"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 10H5m4-4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+            <button class="circle circle--sm" type="button" data-next aria-label="Next"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10m-4-4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Concept on photo -->
+    <section class="concept brown" id="concept">
+      <div class="concept__bg" data-parallax="0.15"><img loading="lazy" src="../assets/img/exterior-7.jpg" alt="Aerial view of the pool and gardens between the buildings"></div>
+      <div class="concept__text">
+        <h2 class="display reveal"><span class="gold">Wallaya Residence</span><br><span class="gold">Nai Harn</span> — here<br>slow living begins</h2>
+        <p class="caps body reveal">Modern luxury reimagined, not through extravagance, but through harmony, mindfulness and intention. Every architectural line, every curated material and every serene space is crafted to foster calm, clarity and connection, for those who appreciate the elegance of less.</p>
+        <a class="pill pill--line reveal" href="#masterplan">Read more</a>
+      </div>
+    </section>
+
+    <!-- 8. Interior: heading above, captioned rooms -->
+    <section class="interior brown" id="interior">
+      <div class="interior__head">
+        <div>
+          <p class="script interior__script reveal">Show unit</p>
+          <h2 class="interior__title reveal">Interior</h2>
+        </div>
+        <div class="interior__intro reveal">
+          <p>Step inside a finished residence at the Nai Harn sales gallery: warm timber, soft tones and light through expansive windows.</p>
+          <a class="btn-navy" href="#contact">Book a visit</a>
+        </div>
+      </div>
+      <ul class="interior__rooms">
+        <li class="interior__room reveal">
+          <figure><img loading="lazy" src="../assets/img/showunit-LW200763.jpg" alt="Show unit kitchen with breakfast bar"></figure>
+          <h3>Kitchen</h3>
+          <p>Fitted cabinetry and a breakfast bar for easy mornings.</p>
+        </li>
+        <li class="interior__room interior__room--main reveal">
+          <figure><img loading="lazy" src="../assets/img/showunit-LW200850.jpg" alt="Show unit living room"></figure>
+          <h3>Living room</h3>
+          <p>Soft, quiet tones with room to relax and gather.</p>
+        </li>
+        <li class="interior__room reveal">
+          <figure><img loading="lazy" src="../assets/img/showunit-LW200877.jpg" alt="Show unit bedroom opening to the balcony"></figure>
+          <h3>Bedroom</h3>
+          <p>Opens to the balcony and brings the tropical air inside.</p>
+        </li>
+      </ul>
+      <p class="interior__note">Real photography of the show unit at the Nai Harn sales gallery.</p>
+    </section>
+
+    <!-- 9. Masterplan: numbered plan per floor + list of available homes -->
+    <section class="plan dark" id="masterplan" data-plan>
+      <div class="plan__head">
+        <div class="plan__title">
+          <h2 class="display reveal">Pick a floor, <br><span class="gold">find your number</span></h2>
+          <p class="plan__lead reveal">Buildings A, B and C wrap around a landscaped pool deck: 285 residences on 6,101 m² of land. Tap a number on the plan to see the residence.</p>
+        </div>
+        <ul class="plan__key reveal" aria-label="Status key">
+          <li><span class="sw sw--avail" aria-hidden="true"></span>Available</li>
+          <li><span class="sw sw--res" aria-hidden="true"></span>Reserved</li>
+          <li><span class="sw sw--sold" aria-hidden="true"></span>Sold</li>
+        </ul>
+      </div>
+
+      <div class="plan__floors reveal" role="tablist" aria-label="Floors" data-floors></div>
+
+      <div class="plan__stage">
+        <div class="plan__scroll" data-plan-scroll>
+          <div class="plan__map" data-map>
+            <img data-map-img src="../assets/masterplan/floor-5.jpg" alt="Floor 5 plan with residence numbers">
+          </div>
+        </div>
+        <button type="button" class="plan__zoom" data-plan-zoom aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>View large plan</button>
+      </div>
+      <p class="plan__swipe">Swipe sideways to see the whole floor</p>
+
+      <article class="plan__card" aria-live="polite" data-card>
+        <figure><img data-card-plan src="../assets/plans/2bed.jpg" alt=""></figure>
+        <div class="plan__cardbody">
+          <p class="plan__cardid" data-card-id></p>
+          <p class="plan__where" data-card-where></p>
+          <span class="pill-st" data-card-status></span>
+          <p class="plan__facts"><span data-card-name></span> · <span data-card-facts></span></p>
+        </div>
+        <div class="plan__actions">
+          <button type="button" class="plan__layout" data-card-layout>See the layout</button>
+          <a class="pill pill--gold" href="#contact" data-card-cta target="_blank" rel="noopener">Ask about this residence</a>
+        </div>
+      </article>
+
+      <p class="plan__note" data-plan-note>Prices from the price list dated 27 Nov 2026, leasehold. Availability is updated by the sales team.</p>
+
+      <dialog class="mp" data-plan-dialog aria-labelledby="mp-title">
+        <div class="mp__wrap">
+          <aside class="mp__rail">
+            <div class="mp__railhead">
+              <p class="mp__eyebrow">Masterplan</p>
+              <p class="mp__lead">Choose a floor</p>
+            </div>
+            <ul class="mp__floors" data-mp-floors></ul>
+            <a class="mp__pdf" href="../assets/pdf/wallaya-masterplan.pdf" download="Wallaya-Residence-Masterplan.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Download all floors (PDF)</a>
+          </aside>
+          <div class="mp__main">
+            <header class="mp__head">
+              <h3 id="mp-title" data-mp-title>Floor 5</h3>
+              <div class="mp__tools">
+                <div class="mp__zoom" role="group" aria-label="Zoom">
+                  <button type="button" data-mp-zoom="-1" aria-label="Zoom out">−</button>
+                  <span data-mp-zoomlabel aria-live="polite">100%</span>
+                  <button type="button" data-mp-zoom="1" aria-label="Zoom in">+</button>
+                  <button type="button" data-mp-zoom="0" class="mp__fit">Fit</button>
+                </div>
+                <button type="button" class="mp__close" data-dialog-close aria-label="Close masterplan"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+              </div>
+            </header>
+            <div class="mp__view">
+              <div class="mp__stage" data-mp-stage>
+                <div class="mp__canvas" data-mp-canvas><img data-mp-img src="../assets/masterplan/floor-5.jpg" alt="Masterplan, floor 5"></div>
+              </div>
+              <ul class="mp__legend" data-mp-legend>
+                <li><i class="is-avail"></i>Available</li><li><i class="is-res"></i>Reserved</li><li><i class="is-sold"></i>Sold</li><li class="mp__hint">Tap a dot to see the residence</li>
+              </ul>
+              <article class="mp__card" data-mp-card hidden aria-live="polite">
+                <div class="mp__cardtop">
+                  <div><p class="mp__cardid" data-mp-id></p><p class="mp__cardwhere" data-mp-where></p></div>
+                  <button type="button" class="mp__cardx" data-mp-cardclose aria-label="Close details"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+                </div>
+                <span class="pill-st" data-mp-status></span>
+                <dl class="mp__facts">
+                  <div class="mp__wide"><dt>Type</dt><dd data-mp-type></dd></div>
+                  <div><dt>Size</dt><dd data-mp-size></dd></div>
+                  <div><dt>From</dt><dd data-mp-price></dd></div>
+                </dl>
+                <a class="pill pill--gold mp__cardcta" data-mp-cta target="_blank" rel="noopener">Ask</a>
+                <button type="button" class="mp__layout" data-mp-layout>See the layout</button>
+              </article>
+            </div>
+            <footer class="mp__foot">
+              <p data-mp-sub></p>
+              <a class="pill pill--gold" data-mp-floorcta target="_blank" rel="noopener">Ask about this floor</a>
+            </footer>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- 10. Residences -->
+    <section class="units blush" id="residences" data-units>
+      <div class="units__head">
+        <h2 class="vert reveal">Residences <br>and prices</h2>
+      </div>
+      <div class="units__tabs" role="tablist" aria-label="Unit types">
+        <button type="button" role="tab" aria-selected="true" data-unit="studio"><span class="caps">Studio</span><b>36</b><small>m² · from ฿4.5M</small></button>
+        <button type="button" role="tab" aria-selected="false" data-unit="1bed"><span class="caps">1 Bedroom</span><b>54</b><small>m² · from ฿6.75M</small></button>
+        <button type="button" role="tab" aria-selected="false" data-unit="2bed"><span class="caps">2 Bedrooms</span><b>90</b><small>m² · from ฿11.25M</small></button>
+        <button type="button" role="tab" aria-selected="false" data-unit="3bed"><span class="caps">3 Bedrooms</span><b>94</b><small>m² · from ฿11.75M</small></button>
+      </div>
+      <div class="units__panels">
+        <article class="unit is-active" data-panel="studio" role="tabpanel">
+          <figure><img loading="lazy" src="../assets/plans/studio.jpg" alt="Studio floor plan, 3D"></figure>
+          <div><h3 class="script">Studio</h3><p class="caps body">An ergonomic apartment for relaxation and living.</p>
+          <ul class="rooms"><li><span>Living + bedroom</span><span>26.16 m²</span></li><li><span>Bathroom</span><span>4.00 m²</span></li><li><span>Balcony</span><span>5.60 m²</span></li></ul></div>
+        </article>
+        <article class="unit" data-panel="1bed" role="tabpanel" hidden>
+          <figure><img loading="lazy" src="../assets/plans/1bed.jpg" alt="1 bedroom floor plan, 3D"></figure>
+          <div><h3 class="script">One bedroom</h3><p class="caps body">Kitchen, living and dining area, and a separate bedroom with access to the balcony.</p>
+          <ul class="rooms"><li><span>Living area</span><span>29.70 m²</span></li><li><span>Bedroom</span><span>13.86 m²</span></li><li><span>Bathroom</span><span>4.81 m²</span></li><li><span>Balcony</span><span>5.40 m²</span></li></ul></div>
+        </article>
+        <article class="unit" data-panel="2bed" role="tabpanel" hidden>
+          <figure><img loading="lazy" src="../assets/plans/2bed.jpg" alt="2 bedroom floor plan, 3D"></figure>
+          <div><h3 class="script">Two bedrooms</h3><p class="caps body">Spacious and elegant, made for comfortable family living.</p>
+          <ul class="rooms"><li><span>Living + kitchen</span><span>33.22 m²</span></li><li><span>Master bedroom</span><span>22.32 m²</span></li><li><span>Bedroom</span><span>13.02 m²</span></li><li><span>Bathrooms</span><span>5.94 + 4.90 m²</span></li><li><span>Balconies</span><span>5.46 + 5.58 m²</span></li></ul></div>
+        </article>
+        <article class="unit" data-panel="3bed" role="tabpanel" hidden>
+          <figure><img loading="lazy" src="../assets/plans/3bed.jpg" alt="3 bedroom floor plan, 3D"></figure>
+          <div><h3 class="script">Three bedrooms</h3><p class="caps body">Room for large families and close-knit groups, with a generous balcony.</p>
+          <ul class="rooms"><li><span>Living + kitchen</span><span>33.13 m²</span></li><li><span>Master bedroom</span><span>13.02 m²</span></li><li><span>Bedrooms</span><span>12.60 + 10.50 m²</span></li><li><span>Bathrooms</span><span>5.58 + 5.60 m²</span></li><li><span>Balcony</span><span>12.71 m²</span></li></ul></div>
+        </article>
+        <p class="note">Prices from the price list dated 27 Nov 2026, leasehold. Freehold available at +฿10,000/m². Subject to availability and change without notice.</p>
+      </div>
+    </section>
+
+    <!-- 11. Payment plan (news-card style) -->
+    <section class="pay blush" id="payment">
+      <h2 class="vert reveal">Payment <br>plan</h2>
+      <ol class="pay__cards">
+        <li class="reveal"><span class="caps gold">Step 1</span><p class="caps">Contract signing, within 30 days of reservation</p><b>30</b><small>%</small></li>
+        <li class="reveal is-photo"><img loading="lazy" src="../assets/img/exterior-4.jpg" alt=""><span class="caps">Step 2</span><p class="caps">Superstructure complete</p><b>30</b><small>%</small></li>
+        <li class="reveal"><span class="caps gold">Step 3</span><p class="caps">Architecture complete</p><b>15</b><small>%</small></li>
+        <li class="reveal"><span class="caps gold">Step 4</span><p class="caps">Furniture complete</p><b>15</b><small>%</small></li>
+        <li class="reveal is-photo"><img loading="lazy" src="../assets/img/showunit-LW200961.jpg" alt=""><span class="caps">Step 5</span><p class="caps">Transfer</p><b>10</b><small>%</small></li>
+      </ol>
+    </section>
+
+    <!-- 11b. Construction update (month scrubber) -->
+    <section class="build blush" id="construction" data-build>
+      <div class="build__main">
+        <figure class="build__photo" aria-roledescription="carousel" aria-label="Site photos">
+          <div class="build__slides" data-build-slides aria-live="polite"></div>
+          <p class="build__ph" data-build-ph hidden>Photo coming soon</p>
+          <figcaption class="build__badge" data-build-badge>Latest update</figcaption>
+          <div class="build__nav" data-build-nav>
+            <span class="build__count" data-build-count>1 / 5</span>
+            <button type="button" class="build__btn" data-build-prev aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <button type="button" class="build__btn" data-build-next aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          </div>
+          <div class="build__dots" data-build-dots></div>
+        </figure>
+        <div class="build__text" aria-live="polite">
+          <p class="build__eyebrow">Construction update · <span data-build-step></span></p>
+          <h2 class="build__title" data-build-title>[Headline]</h2>
+          <p class="build__body" data-build-body>[What was built this month.]</p>
+          <a class="build__cta" href="#contact" data-contact-open aria-haspopup="dialog">Follow the build<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+      <div class="build__line">
+        <div class="build__months" role="tablist" aria-label="Construction month" data-build-months>
+          <span class="build__track" aria-hidden="true"><i data-build-fill></i></span>
+        </div>
+        <p class="build__ends"><span data-build-start>[Start]</span><span class="build__hint">Tap a month to see the site then</span><span data-build-end>[Handover]</span></p>
+      </div>
+    </section>
+
+    <!-- 12. Make your choice -->
+    <section class="choice dark">
+      <div class="choice__bg" data-parallax="0.15"><img loading="lazy" src="../assets/img/showunit-LW200985.jpg" alt=""></div>
+      <ul class="choice__cards">
+        <li class="reveal"><b>285</b><span class="caps"><i class="plus">+</i>Residences<br>in three buildings</span></li>
+        <li class="reveal"><b>32</b><span class="caps"><i class="plus">+</i>Metre pool<br>under the palms</span></li>
+        <li class="reveal"><b>5</b><span class="caps"><i class="plus">+</i>Minutes to<br>Nai Harn Beach</span></li>
+      </ul>
+      <p class="script choice__script" aria-hidden="true">Make your choice</p>
+      <h2 class="sr">Make your choice</h2>
+      <div class="choice__btns">
+        <a class="pill pill--gold" href="#residences">Choose a residence</a>
+        <a class="pill pill--line" href="#contact">Request a callback</a>
+      </div>
+    </section>
+
+    <!-- 13. Contact form -->
+    <section class="contact blush" id="contact">
+      <div class="contact__media"><img loading="lazy" src="../assets/img/showunit-LW200889.jpg" alt="Show unit bedroom lounge"></div>
+      <form class="contact__form" data-form>
+        <p class="script">Book a visit</p>
+        <h2 class="display-s">Request <br>a callback</h2>
+        <label><span class="caps">Your name</span><input name="name" autocomplete="name" required></label>
+        <label><span class="caps">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+        <button class="pill pill--gold" type="submit">Send via WhatsApp</button>
+        <p class="caps muted small">Your message opens in WhatsApp, ready to send to the Wallaya sales team.</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer dark">
+    <div class="footer__top">
+      <a class="footer__doc" href="../assets/pdf/wallaya-floor-plans.pdf" download="Wallaya-Residence-Floor-Plans.pdf" aria-label="Download floor plans, PDF, 1.9 MB"><span class="circle circle--xs">PDF</span>Floor plans</a>
+      <a class="footer__doc" href="../assets/pdf/wallaya-masterplan.pdf" download="Wallaya-Residence-Masterplan.pdf" aria-label="Download masterplan, PDF, 7.3 MB"><span class="circle circle--xs">PDF</span>Masterplan</a>
+      <a class="footer__up" href="#top">Up <span class="circle circle--sm"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5m-4 4l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span></a>
+    </div>
+    <div class="footer__mid">
+      <img class="footer__symbol" src="../assets/brand/symbol.png" alt="">
+      <!-- TODO: replace with the real sales phone -->
+      <a class="footer__phone" href="https://wa.me/66955508761" target="_blank" rel="noopener">+66 95 550 8761</a>
+      <p class="caps muted">Sales gallery<br>Wallaya Residence Nai Harn</p>
+      <p class="caps">Nai Harn, Phuket,<br>Thailand</p>
+    </div>
+    <div class="footer__bottom">
+      <p class="caps muted small">© <span data-year></span> Wallaya Villas Developments Co., Ltd.<br>Images are computer generated, except show-unit photography.</p>
+      <p class="caps muted small">Prices subject to change without notice</p>
+    </div>
+  </footer>
+
+  <script src="masterplan-data.js"></script>
+  <script src="construction-data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery A — Bento grid with lightbox · Wallaya Residence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+body { background: var(--ivory); }
+.sec { padding: 112px 32px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 40px; }
+.head-copy { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+.head-copy p.lead { margin: 0; font-size: 16px; line-height: 1.7; color: var(--graphite); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 0 18px; border: 1px solid var(--linen-2); background: transparent; color: var(--onyx); font-size: 14px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .2s, color .2s, border-color .2s; }
+.chip span { font-size: 12px; color: var(--stone); font-variant-numeric: tabular-nums; }
+.chip[aria-selected="true"] { background: var(--onyx); border-color: var(--onyx); color: #fff; }
+.chip[aria-selected="true"] span { color: var(--champagne); }
+
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 230px; grid-auto-flow: dense; gap: 12px; }
+.tile { position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; background: #E6DFD0; cursor: zoom-in; border-radius: 6px; text-align: left; animation: tileIn .5s ease both; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.tile.contain img { object-fit: contain; background: #F4F3F0; }
+.tile:hover img { transform: scale(1.05); }
+.tile .badge { position: absolute; top: 12px; left: 12px; }
+.tile .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(0deg, rgba(26,25,23,.82), rgba(26,25,23,0)); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; color: #fff; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; }
+.tile:hover .cap, .tile:focus-visible .cap { opacity: 1; transform: none; }
+.cap-t { display: flex; flex-direction: column; gap: 2px; }
+.cap-t b { font-family: var(--display); font-weight: 400; font-size: 19px; }
+.cap-t small { font-size: 12px; color: rgba(255,255,255,.8); }
+.big { grid-column: span 2; grid-row: span 2; }
+.wide { grid-column: span 2; }
+.tall { grid-row: span 2; }
+@keyframes tileIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--linen); font-size: 13px; color: var(--stone); }
+.foot a { border: 1px solid var(--onyx); color: var(--onyx); }
+
+.lb { position: fixed; inset: 0; z-index: 50; background: #0F0E0D; color: #fff; display: none; flex-direction: column; }
+.lb.open { display: flex; animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.lb-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; font-size: 13px; color: rgba(255,255,255,.75); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.lb-close { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.lb-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 24px; }
+.lb-stage img { max-width: calc(100% - 144px); max-height: 100%; min-width: 0; width: auto; height: auto; object-fit: contain; border-radius: 4px; }
+.lb-stage img.contain { background: #F4F3F0; }
+.ghost { border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; }
+.gold { border: 1px solid var(--champagne); background: var(--champagne); color: var(--onyx); }
+.lb-bottom { padding: 20px 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.lb-bottom b { font-family: var(--display); font-weight: 300; font-size: 28px; }
+.lb-bottom small { font-size: 13px; color: rgba(255,255,255,.72); }
+.strip { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
+.strip button { flex: none; width: 72px; height: 52px; padding: 0; border: 2px solid transparent; border-radius: 4px; overflow: hidden; background: transparent; cursor: pointer; opacity: .5; }
+.strip button[aria-current="true"] { border-color: var(--champagne); opacity: 1; }
+.strip img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 820px) {
+  .sec { padding: 72px 20px; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 180px; }
+  .tile .cap { opacity: 1; transform: none; }
+  .lb-stage .btn-round { display: none; }
+  .lb-stage img { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <div class="head-copy">
+        <p class="eyebrow">Gallery</p>
+        <h2 class="h2">Every corner, <em>in the light.</em></h2>
+        <p class="lead">Renders of the residence and photographs of the furnished show unit. Select any image to view it full screen.</p>
+      </div>
+      <div class="chips" role="tablist" aria-label="Filter gallery" id="chips"></div>
+    </div>
+    <div class="bento" id="bento"></div>
+    <div class="foot">
+      <span>Renders are computer generated. Show unit photographed on site.</span>
+      <a class="btn-pill" href="#">Book a show unit visit</a>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-top"><span id="lbCount"></span><button class="lb-close" id="lbClose" type="button" aria-label="Close viewer"></button></div>
+  <div class="lb-stage">
+    <button class="btn-round ghost" id="lbPrev" type="button" aria-label="Previous image"></button>
+    <img id="lbImg" alt="">
+    <button class="btn-round gold" id="lbNext" type="button" aria-label="Next image"></button>
+  </div>
+  <div class="lb-bottom">
+    <div><b id="lbTitle"></b><br><small id="lbMeta"></small></div>
+    <div class="strip" id="lbStrip"></div>
+  </div>
+</div>
+
+<a class="backlink" href="./">← All gallery designs</a>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var all = WR.bento, I = WR.icon;
+  var cats = [['all', 'All'], ['Interiors', 'Interiors'], ['Outdoors', 'Outdoors'], ['Aerial', 'Aerial'], ['Floor plans', 'Floor plans']];
+  var pattern = ['big', '', 'tall', '', 'wide', '', '', 'big', '', 'wide', '', 'tall'];
+  var state = { cat: 'all', open: -1 };
+  var $ = function (id) { return document.getElementById(id); };
+  $('lbClose').innerHTML = I.close; $('lbPrev').innerHTML = I.prev; $('lbNext').innerHTML = I.next;
+
+  function list() { return state.cat === 'all' ? all : all.filter(function (x) { return x.cat === state.cat; }); }
+
+  function renderChips() {
+    $('chips').innerHTML = cats.map(function (c) {
+      var n = c[0] === 'all' ? all.length : all.filter(function (x) { return x.cat === c[0]; }).length;
+      return '<button type="button" class="chip" role="tab" data-cat="' + c[0] + '" aria-selected="' + (state.cat === c[0]) + '">' + c[1] + ' <span>' + n + '</span></button>';
+    }).join('');
+  }
+
+  function renderGrid() {
+    var l = list();
+    $('bento').innerHTML = l.map(function (x, i) {
+      var cls = l.length > 4 ? pattern[i % pattern.length] : (i === 0 ? 'big' : 'wide');
+      return '<button type="button" class="tile ' + cls + (x.fit === 'contain' ? ' contain' : '') + '" data-i="' + i + '" style="animation-delay:' + (i * 30) + 'ms" aria-label="View ' + x.title + ' full screen">' +
+        '<img src="' + x.src + '" alt="' + x.title + '" loading="lazy">' +
+        '<span class="badge">' + x.kind + '</span>' +
+        '<span class="cap"><span class="cap-t"><b>' + x.title + '</b><small>' + x.cat + '</small></span>' + I.expand + '</span></button>';
+    }).join('');
+  }
+
+  function renderLightbox() {
+    var lb = $('lb');
+    if (state.open < 0) { lb.classList.remove('open'); document.body.style.overflow = ''; return; }
+    var l = list(), x = l[state.open];
+    lb.classList.add('open'); document.body.style.overflow = 'hidden';
+    $('lbCount').textContent = WR.pad(state.open + 1) + ' / ' + WR.pad(l.length);
+    $('lbImg').src = x.src; $('lbImg').alt = x.title; $('lbImg').className = x.fit === 'contain' ? 'contain' : '';
+    $('lbTitle').textContent = x.title; $('lbMeta').textContent = x.cat + ' · ' + x.kind;
+    $('lbStrip').innerHTML = l.map(function (y, i) {
+      return '<button type="button" data-i="' + i + '" aria-label="Show ' + y.title + '" aria-current="' + (i === state.open) + '"><img src="' + y.src + '" alt=""></button>';
+    }).join('');
+    var cur = $('lbStrip').querySelector('[aria-current="true"]');
+    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
+  function go(d) { var n = list().length; state.open = (state.open + d + n) % n; renderLightbox(); }
+
+  $('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.cat = b.dataset.cat; state.open = -1; renderChips(); renderGrid();
+  });
+  $('bento').addEventListener('click', function (e) {
+    var t = e.target.closest('.tile'); if (!t) return;
+    state.open = +t.dataset.i; renderLightbox(); $('lbClose').focus();
+  });
+  $('lbStrip').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    state.open = +b.dataset.i; renderLightbox();
+  });
+  $('lbClose').addEventListener('click', function () { state.open = -1; renderLightbox(); });
+  $('lbPrev').addEventListener('click', function () { go(-1); });
+  $('lbNext').addEventListener('click', function () { go(1); });
+  $('lb').addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { state.open = -1; renderLightbox(); }
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
+  });
+
+  renderChips(); renderGrid();
+})();
+</script>
+</body>
+</html>

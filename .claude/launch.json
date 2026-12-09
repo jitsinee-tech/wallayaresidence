@@ -1,0 +1,52 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5173"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "design2",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5188",
+        "--directory",
+        "/Users/jitsinee/www/wallayaresidence"
+      ],
+      "port": 5188
+    },
+    {
+      "name": "design3",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5199",
+        "--directory",
+        "/Users/jitsinee/www/wallayaresidence"
+      ],
+      "port": 5199
+    },
+    {
+      "name": "gallery",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5210",
+        "--directory",
+        "/Users/jitsinee/www/wallayaresidence"
+      ],
+      "port": 5210,
+      "url": "http://localhost:5210"
+    }
+  ]
+}
