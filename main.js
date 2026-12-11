@@ -135,10 +135,12 @@
       hsTrack.style.transform = `translate3d(${-p * max}px, 0, 0)`;
     }
 
-    const tr = tl.getBoundingClientRect();
-    const tp = Math.min(1, Math.max(0, (vh * 0.75 - tr.top) / (tr.height * 0.7)));
-    tlFill.style.width = `${tp * 100}%`;
-    tlItems.forEach((li, i) => li.classList.toggle('is-on', tp >= i / tlItems.length));
+    if (tl) {
+      const tr = tl.getBoundingClientRect();
+      const tp = Math.min(1, Math.max(0, (vh * 0.75 - tr.top) / (tr.height * 0.7)));
+      tlFill.style.width = `${tp * 100}%`;
+      tlItems.forEach((li, i) => li.classList.toggle('is-on', tp >= i / tlItems.length));
+    }
   };
   let ticking = false;
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } };
@@ -277,7 +279,7 @@
   }));
   $$('.unit figure').forEach(f => f.addEventListener('click', () => openLb([item($('img', f))], 0)));
 
-  const WHATSAPP = '66955508761'; // sales WhatsApp number (country code, no +)
+  const WHATSAPP = '66846907688'; // sales WhatsApp number (country code, no +)
 
   /* Masterplan: floors, clickable residences and detail card */
   const plan = $('[data-floor-plan]'), planImg = $('[data-plan-img]'), spots = $('[data-spots]');
@@ -596,15 +598,46 @@
     group.forEach((f, i) => { f.style.cursor = 'zoom-in'; f.addEventListener('click', () => openLb(items, i)); });
   });
 
-  /* Contact form → WhatsApp */
+  /* Forms → email. Entries are sent to the sales inbox through FormSubmit (formsubmit.co).
+     The very first entry triggers an activation email to that inbox: click its link once and
+     every entry after that arrives by email. */
+  const FORM_EMAIL = 'wallayaresidence@gmail.com';
+  const sendForm = async (form, subject, fields) => {
+    const btn = $('button[type="submit"]', form), status = $('[data-form-status]', form);
+    const d = new FormData(form);
+    if (d.get('_honey')) return; // filled by bots only
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    status.classList.remove('is-error');
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: subject, _template: 'table', _captcha: 'false', ...fields })
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
+      status.textContent = 'Thank you! Your message has been sent. The Wallaya team will reply soon.';
+      form.reset();
+    } catch (err) {
+      status.classList.add('is-error');
+      status.innerHTML = `Sorry, the message could not be sent. Please email <a href="mailto:${FORM_EMAIL}">${FORM_EMAIL}</a> or <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">chat on WhatsApp</a>.`;
+    } finally {
+      btn.disabled = false; btn.textContent = label;
+    }
+  };
+
   $('[data-form]').addEventListener('submit', e => {
     e.preventDefault();
     const d = new FormData(e.target);
-    const msg = `${d.get('message')}\n\nName: ${d.get('name')}\nEmail: ${d.get('email')}${d.get('phone') ? `\nPhone: ${d.get('phone')}` : ''}`;
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    sendForm(e.target, `Website enquiry from ${d.get('name')}`, {
+      Name: d.get('name'), Phone: d.get('phone') || '-', Message: d.get('message'),
+      email: d.get('email'), // FormSubmit uses this as the reply-to address
+      Form: 'Footer contact form'
+    });
   });
 
-  /* Contact pop-up: opened by the "Contact us" buttons; sends the details to WhatsApp */
+  /* Contact pop-up: opened by the "Contact us" buttons; sends the details by email */
   const cModal = $('#contact-modal'), cForm = $('[data-contact-form]', cModal);
   let cLast = null;
   const cFocusables = () => $$('button, a[href], input, textarea', cModal).filter(el => !el.disabled && el.offsetParent !== null);
@@ -630,11 +663,12 @@
   cForm.addEventListener('submit', e => {
     e.preventDefault();
     const d = new FormData(cForm);
-    const lines = [d.get('message'), '', `Name: ${d.get('name')}`, `Email: ${d.get('email')}`];
-    if (d.get('phone')) lines.push(`Phone: ${d.get('phone')}`);
-    lines.push(`Interested in: ${d.get('type')}`);
-    if (d.get('visit')) lines.push('I would like to book a visit to the sales gallery.');
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    sendForm(cForm, `Website enquiry from ${d.get('name')}${d.get('visit') ? ' (visit request)' : ''}`, {
+      Name: d.get('name'), Phone: d.get('phone') || '-',
+      'Interested in': d.get('type'), 'Book a visit': d.get('visit') ? 'Yes' : 'No', Message: d.get('message'),
+      email: d.get('email'), // FormSubmit uses this as the reply-to address
+      Form: 'Contact pop-up'
+    });
   });
 
   /* Construction update: latest month first, any month from the grid.

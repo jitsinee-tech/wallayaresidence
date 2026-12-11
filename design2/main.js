@@ -277,7 +277,7 @@
   }));
   $$('.unit figure').forEach(f => f.addEventListener('click', () => openLb([item($('img', f))], 0)));
 
-  const WHATSAPP = '66955508761'; // sales WhatsApp number (country code, no +)
+  const WHATSAPP = '66846907688'; // sales WhatsApp number (country code, no +)
 
   /* Masterplan: floors, clickable residences and detail card */
   const plan = $('[data-floor-plan]'), planImg = $('[data-plan-img]'), spots = $('[data-spots]');

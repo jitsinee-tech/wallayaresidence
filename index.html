@@ -21,6 +21,8 @@
       <svg class="pill__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14v9H8l-4 3v-3H3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5 8h7M6.5 10.5h4.5" stroke="currentColor" stroke-width="1.3"/></svg>
       <span class="pill__text">Contact us</span>
     </a>
+    <a class="pill pill--round header__social" href="https://www.facebook.com/wallayaresidence" target="_blank" rel="noopener" aria-label="Wallaya Residence on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+    <a class="pill pill--round header__social" href="https://www.instagram.com/wallayaresidence/" target="_blank" rel="noopener" aria-label="Wallaya Residence on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a>
     <a class="brand" href="#top" aria-label="Wallaya Residence Nai Harn, home">
       <img class="brand__light" src="assets/brand/logo-stacked-light.png" alt="">
       <img class="brand__dark" src="assets/brand/logo-stacked-dark.png" alt="">
@@ -64,7 +66,7 @@
     <div class="menu__foot">
       <div class="menu__info">
         <div><span class="label">Sales gallery</span><span>Nai Harn, Phuket · show unit open</span></div>
-        <div><span class="label">Talk to us</span><a href="https://wa.me/66955508761?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20Wallaya%20Residence%20Nai%20Harn" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div><span class="label">Talk to us</span><a href="https://wa.me/66846907688?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20Wallaya%20Residence%20Nai%20Harn" target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
       <a class="btn btn--light" href="#contact">Book a visit</a>
     </div>
@@ -167,17 +169,15 @@
       </div>
     </section>
 
-    <!-- Payment plan timeline -->
-    <section class="timeline wrap" data-timeline>
-      <p class="label reveal">Payment plan</p>
-      <h3 class="h-m reveal">A payment plan that follows the build, step by step</h3>
-      <div class="timeline__bar"><i data-timeline-fill></i></div>
-      <ol class="timeline__list">
-        <li><span class="label">Step 1</span><b>30%</b><p>Contract signing, within 30 days of reservation</p></li>
-        <li><span class="label">Step 2</span><b>30%</b><p>Superstructure complete</p></li>
-        <li><span class="label">Step 3</span><b>15%</b><p>Architecture complete</p></li>
-        <li><span class="label">Step 4</span><b>15%</b><p>Furniture complete</p></li>
-        <li><span class="label">Step 5</span><b>10%</b><p>Transfer</p></li>
+    <!-- Payment plan (cards, from design3) -->
+    <section class="pay wrap" id="payment">
+      <h2 class="pay__vert reveal">Payment <br>plan</h2>
+      <ol class="pay__cards">
+        <li class="reveal"><span class="label">Step 1</span><p>Contract signing, within 30 days of reservation</p><b>30</b><small>%</small></li>
+        <li class="reveal is-photo"><img loading="lazy" src="assets/img/exterior-4.jpg" alt=""><span class="label">Step 2</span><p>Superstructure complete</p><b>30</b><small>%</small></li>
+        <li class="reveal"><span class="label">Step 3</span><p>Architecture complete</p><b>15</b><small>%</small></li>
+        <li class="reveal"><span class="label">Step 4</span><p>Furniture complete</p><b>15</b><small>%</small></li>
+        <li class="reveal is-photo"><img loading="lazy" src="assets/img/showunit-LW200961.jpg" alt=""><span class="label">Step 5</span><p>Transfer</p><b>10</b><small>%</small></li>
       </ol>
     </section>
 
@@ -313,7 +313,7 @@
             </dl>
             <div class="unitcard__cta">
               <a class="btn btn--light" href="#contact">Book a visit</a>
-              <a class="btn btn--ghost" href="https://wa.me/66955508761" target="_blank" rel="noopener" data-uc-ask>Ask about B104</a>
+              <a class="btn btn--ghost" href="https://wa.me/66846907688" target="_blank" rel="noopener" data-uc-ask>Ask about B104</a>
             </div>
             <p class="unitcard__intro" data-uc-intro>Kitchen, living and dining area, and a separate bedroom with access to the balcony.</p>
             <p class="unitcard__pool" data-uc-pool hidden>Pool access from the terrace</p>
@@ -494,22 +494,12 @@
           </figure>
           <div class="build__thumbs" data-build-thumbs></div>
         </div>
-        <div class="build__card" aria-live="polite">
-          <p class="label" data-build-kicker>Latest update</p>
-          <h3 class="h-m" data-build-title>November 2026</h3>
-          <p class="build__note" data-build-note>Ground-floor columns and walls are rising across the first two blocks, while the third block’s foundations are dug.</p>
+        <div class="build__text" aria-live="polite">
+          <p class="build__eyebrow" data-build-kicker>Latest update</p>
+          <h3 class="build__title" data-build-title>November 2026</h3>
+          <p class="build__body" data-build-note>Ground-floor columns and walls are rising across the first two blocks, while the third block’s foundations are dug.</p>
           <p class="build__taken" data-build-taken>Photo taken 30 November 2026</p>
-          <div class="build__stages">
-            <p class="label">Build stages</p>
-            <ol>
-              <li class="is-now"><i></i><span>Site work and foundations</span><em>In progress</em></li>
-              <li class="is-now"><i></i><span>Ground floor structure</span><em>In progress</em></li>
-              <li class="is-next"><i></i><span>Superstructure</span><em>Next</em></li>
-              <li><i></i><span>Architecture and finishes</span><em>Upcoming</em></li>
-              <li><i></i><span>Furniture and handover</span><em>Upcoming</em></li>
-            </ol>
-          </div>
-          <a class="btn btn--light build__cta" href="#contact" data-contact-open aria-haspopup="dialog" data-build-cta>Book a site visit</a>
+          <a class="build__cta" href="#contact" data-contact-open aria-haspopup="dialog"><span data-build-cta>Book a site visit</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </div>
       <div class="build__steps" role="tablist" aria-label="Construction month" data-build-steps>
@@ -579,8 +569,8 @@
           <div>
             <b>Wallaya sales team</b>
             <span class="label">Nai Harn sales gallery</span>
-            <!-- TODO: replace with the real sales phone and email -->
-            <a href="https://wa.me/66955508761" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://wa.me/66846907688" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="mailto:wallayaresidence@gmail.com">wallayaresidence@gmail.com</a>
           </div>
           <img src="assets/brand/symbol.png" alt="">
         </div>
@@ -592,8 +582,9 @@
         <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel"></label>
         <label><span>Email address</span><input name="email" type="email" autocomplete="email" required></label>
         <label><span>Message</span><textarea name="message" rows="3">Hello! I’m interested in a residence at Wallaya Residence Nai Harn and would appreciate more information.</textarea></label>
-        <button class="btn" type="submit">Send via WhatsApp</button>
-        <p class="muted small">Your message opens in WhatsApp, ready to send to the Wallaya team.</p>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+        <button class="btn" type="submit">Send message</button>
+        <p class="muted small" data-form-status aria-live="polite">Your message goes to the Wallaya team by email.</p>
       </form>
       <div>
         <h2 class="h-m">Slow living begins here</h2>
@@ -606,6 +597,10 @@
       <nav aria-label="Footer">
         <a href="#top">Introduction</a><a href="#concept">Concept</a><a href="#masterplan">Masterplan</a><a href="#amenities">Amenities</a><a href="#residences">Residences</a><a href="#showunit">Show unit</a><a href="#construction">Construction</a><a href="#location">Location</a>
       </nav>
+      <div class="social">
+        <a href="https://www.facebook.com/wallayaresidence" target="_blank" rel="noopener" aria-label="Wallaya Residence on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+        <a href="https://www.instagram.com/wallayaresidence/" target="_blank" rel="noopener" aria-label="Wallaya Residence on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a>
+      </div>
       <p class="legal">The images shown are computer generated, except where marked as photography. Availability is subject to confirmation and may change without notice. © <span data-year></span> Wallaya Villas Developments Co., Ltd.</p>
     </div>
   </footer>
@@ -642,7 +637,7 @@
           <input id="chat-input" type="text" autocomplete="off" placeholder="Ask anything…" data-chat-input>
           <button type="submit" class="chat__send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
         </form>
-        <a class="chat__person" href="https://wa.me/66955508761" target="_blank" rel="noopener" data-chat-person><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"/></svg><span data-t="person">Talk to a person on WhatsApp</span></a>
+        <a class="chat__person" href="https://wa.me/66846907688" target="_blank" rel="noopener" data-chat-person><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"/></svg><span data-t="person">Talk to a person on WhatsApp</span></a>
       </div>
     </section>
     <button type="button" class="chat__launch" data-chat-toggle aria-controls="chat-panel" aria-expanded="false">
@@ -660,7 +655,12 @@
         <div class="cmodal__sideText">
           <p class="label">Nai Harn sales gallery</p>
           <p class="cmodal__lead">Talk to the Wallaya team about residences, payment plans and visits to the show units.</p>
-          <a class="cmodal__wa" href="https://wa.me/66955508761" target="_blank" rel="noopener">WhatsApp +66 95 550 8761</a>
+          <a class="cmodal__wa" href="https://wa.me/66846907688" target="_blank" rel="noopener">WhatsApp +66 84 690 7688</a>
+          <a class="cmodal__wa" href="mailto:wallayaresidence@gmail.com">wallayaresidence@gmail.com</a>
+          <div class="social social--modal">
+            <a href="https://www.facebook.com/wallayaresidence" target="_blank" rel="noopener" aria-label="Wallaya Residence on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+            <a href="https://www.instagram.com/wallayaresidence/" target="_blank" rel="noopener" aria-label="Wallaya Residence on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a>
+          </div>
         </div>
       </aside>
       <form class="cmodal__form" data-contact-form>
@@ -683,8 +683,9 @@
         <label><span>Message</span><textarea name="message" rows="3">Hello! I’m interested in a residence at Wallaya Residence Nai Harn and would appreciate more information.</textarea></label>
         <label class="cmodal__visit"><input type="checkbox" name="visit"><span>I’d like to book a visit to the sales gallery</span></label>
         <div class="cmodal__actions">
-          <button class="btn" type="submit">Send via WhatsApp</button>
-          <p class="muted small">Your message opens in WhatsApp, ready to send to the Wallaya team.</p>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+          <button class="btn" type="submit">Send message</button>
+          <p class="muted small" data-form-status aria-live="polite">Your message goes to the Wallaya team by email.</p>
         </div>
       </form>
     </div>

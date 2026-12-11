@@ -197,7 +197,7 @@
         `Phone: ${d.get('phone')}`,
         `${visit ? 'Preferred visit' : 'Best time to call'}: ${d.get('when')}`
       ];
-      window.open(`https://wa.me/66955508761?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+      window.open(`https://wa.me/66846907688?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
       $('[data-done-text]', drawer).textContent = visit
         ? `Your visit request (${String(d.get('when')).toLowerCase()}) is ready in WhatsApp. Press send there and we will confirm a time.`
         : `Your call-back request (${String(d.get('when')).toLowerCase()}) is ready in WhatsApp. Press send there and our sales team will call you.`;
@@ -276,7 +276,7 @@
     UNITS.forEach(u => (u.st = sold.has(u.id) ? 'sold' : res.has(u.id) ? 'res' : 'avail'));
     const ST = { avail: 'Available', res: 'Reserved', sold: 'Sold' };
     const PLANS = { studio: 'studio', one: '1bed', two: '2bed', three: '3bed' };
-    const WA = 'https://wa.me/66955508761?text=';
+    const WA = 'https://wa.me/66846907688?text=';
     const map = $('[data-map]', plan), mapImg = $('[data-map-img]', plan);
     const floorsEl = $('[data-floors]', plan);
     const X0 = 180, Y0 = 660, W = 1780, H = 580;
@@ -591,7 +591,7 @@
       e.preventDefault();
       const d = new FormData(form);
       const msg = `Hello, I'd like a callback about Wallaya Residence Nai Harn.\nName: ${d.get('name')}\nPhone: ${d.get('phone')}`;
-      window.open(`https://wa.me/66955508761?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      window.open(`https://wa.me/66846907688?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
   }
 })();
