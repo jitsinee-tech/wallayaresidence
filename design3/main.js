@@ -547,15 +547,16 @@
       if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
     });
     list.style.setProperty('--n', months.length);
-    $('[data-build-start]', build).textContent = months[0].date;
-    $('[data-build-end]', build).textContent = months[months.length - 1].date;
+    // solid line up to the latest update, dashed on to the next month
+    list.style.setProperty('--done', months.length > 1 ? (now - 1) / (months.length - 1) : 0);
     fill.style.width = months.length > 1 ? ((now - 1) / (months.length - 1) * 100) + '%' : '0';
     const btns = months.map((m, k) => {
       const b = document.createElement('button');
+      const sub = m.next ? 'Coming soon' : k === now - 1 ? 'Latest update' : 'Update';
       b.type = 'button'; b.setAttribute('role', 'tab');
-      b.disabled = k >= now;
-      b.setAttribute('aria-label', m.date + (k >= now ? ', coming up' : ''));
-      b.innerHTML = `<i aria-hidden="true"></i><span>${m.label}</span>`;
+      if (m.next) b.classList.add('is-next'); else if (k === now - 1) b.classList.add('is-latest');
+      b.setAttribute('aria-label', `${m.date}, ${sub.toLowerCase()}`);
+      b.innerHTML = `<i aria-hidden="true"></i><span>${m.label}</span><small>${sub}</small>`;
       b.addEventListener('click', () => show(k));
       list.append(b);
       return b;
@@ -567,13 +568,16 @@
       $('[data-build-title]', build).textContent = m.title;
       $('[data-build-body]', build).textContent = m.text;
       $('[data-build-badge]', build).textContent = k === now - 1 ? 'Latest update' : m.date;
+      $('[data-build-cta]', build).textContent = m.next ? 'Get the next update' : 'Follow the build';
+      if (m.visit) $('[data-build-visit]', build).textContent = m.visit;
+      build.classList.toggle('is-next', !!m.next);
       buildSlides(m);
       if (list.scrollWidth > list.clientWidth) list.scrollLeft = btns[k].offsetLeft - list.clientWidth / 2 + btns[k].offsetWidth / 2;
     };
-    // Arrow keys move between the months that have happened
+    // Arrow keys move between the months
     list.addEventListener('keydown', e => {
-      const cur = btns.findIndex(b => b.getAttribute('aria-selected') === 'true');
-      const to = e.key === 'ArrowRight' ? Math.min(cur + 1, now - 1) : e.key === 'ArrowLeft' ? Math.max(cur - 1, 0) : e.key === 'Home' ? 0 : e.key === 'End' ? now - 1 : -1;
+      const cur = btns.findIndex(b => b.getAttribute('aria-selected') === 'true'), last = btns.length - 1;
+      const to = e.key === 'ArrowRight' ? Math.min(cur + 1, last) : e.key === 'ArrowLeft' ? Math.max(cur - 1, 0) : e.key === 'Home' ? 0 : e.key === 'End' ? last : -1;
       if (to < 0) return;
       e.preventDefault(); show(to); btns[to].focus();
     });

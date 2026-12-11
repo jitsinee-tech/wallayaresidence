@@ -760,7 +760,7 @@ a.link-l:hover { text-underline-offset: 3px; }
 .build__thumbs button { aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; opacity: .6; box-shadow: 0 0 0 2px transparent; transition: opacity .3s, box-shadow .3s; }
 .build__thumbs button:hover { opacity: .9; }
 .build__thumbs button[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
-.build__card { --muted: #b4c1db; display: flex; flex-direction: column; gap: 16px; padding: 30px 28px; border-radius: var(--r); background: var(--dark); color: var(--tab); }
+.build__card { --muted: #b4c1db; display: flex; flex-direction: column; justify-content: flex-start; gap: 16px; padding: 30px 28px; border-radius: var(--r); background: var(--dark); color: var(--tab); }
 .build__card > .label { color: var(--gold); }
 .build__card .h-m { color: #fff; }
 .build__note { font-size: 14.5px; line-height: 1.6; color: #c9d3e6; }
@@ -786,6 +786,26 @@ a.link-l:hover { text-underline-offset: 3px; }
 .build__meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
 .build__meta b { font-weight: 500; }
 .build__meta small { font-size: 12px; color: var(--muted); }
+.build__wait { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; font-size: 14px; color: var(--muted); }
+.build__wait[hidden], .build__photo img[hidden], .build__thumbs[hidden], .build__taken[hidden] { display: none; }
+.build__wait svg { width: 40px; height: 40px; color: var(--accent); }
+.build__wait-t { font: 300 clamp(2.2rem, 3.6vw, 3.4rem)/1 var(--display); letter-spacing: -.015em; color: var(--ink); }
+.build.is-next .build__photo { cursor: default; background: #f5e9dc; outline: 2px dashed #d8c4ad; outline-offset: -2px; }
+.build.is-next .build__badge { display: none; }
+.build__steps { position: relative; margin-top: 40px; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+.build__track { position: absolute; left: calc(50% / var(--n, 4)); right: calc(50% / var(--n, 4)); top: 21px; height: 2px; background: repeating-linear-gradient(90deg, #c9b59f 0 6px, transparent 6px 12px); }
+.build__track i { display: block; height: 100%; background: var(--ink); }
+.build__steps button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 84px; padding-top: 15px; color: var(--ink); font: 400 15px/1 var(--sans); }
+.build__steps button i { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transition: transform .15s, box-shadow .2s; }
+.build__steps button:hover i { transform: scale(1.3); }
+.build__steps button[aria-selected="true"] { font-weight: 500; }
+.build__steps button[aria-selected="true"] i { transform: scale(1.5); box-shadow: 0 0 0 4px rgba(18, 28, 53, .12); }
+.build__steps small { font-size: 12px; font-weight: 500; color: var(--muted); }
+.build__steps .is-latest small { color: #1f7a4f; }
+.build__steps .is-next small { color: #8a5a1e; }
+.build__steps .is-next i { background: var(--bg); box-shadow: inset 0 0 0 2px #b39c84; }
+.build__steps .is-next[aria-selected="true"] i { box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 4px rgba(18, 28, 53, .12); }
+.build__steps button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 @media (max-width: 1100px) { .build__top { grid-template-columns: 1fr; } .build__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .build__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .build__card { padding: 24px 20px; } .build__thumbs { gap: 6px; } }
 /* Unit detail: smaller plan sheet; the intro line and hint are hidden (the hint still shows for the ground floor) */

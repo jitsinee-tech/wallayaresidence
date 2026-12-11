@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261209e">
+  <link rel="stylesheet" href="styles.css?v=20261211a">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -483,13 +483,14 @@
           <p class="label reveal">Construction update · Aerial photos from site</p>
           <h2 class="h-l duo reveal">Rising, <span>month by month</span></h2>
         </div>
-        <p class="build__lead reveal">Construction started in January 2026. A new aerial photo is added at the end of every month.</p>
+        <p class="build__lead reveal">Construction started in January 2026. Here are the last three months on site; new aerial photos are added at the end of every month.</p>
       </div>
       <div class="build__top">
         <div class="build__media">
           <figure class="build__photo" data-build-photo>
             <img loading="lazy" src="assets/img/construction/2026-11.jpg" alt="Aerial view of the Wallaya Residence site, November 2026" data-build-img>
             <figcaption class="build__badge" data-build-badge>Latest update · 1 / 5</figcaption>
+            <div class="build__wait" data-build-wait hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p class="build__wait-t">Coming soon</p><p data-build-visit>Photos after the next site visit</p></div>
           </figure>
           <div class="build__thumbs" data-build-thumbs></div>
         </div>
@@ -508,8 +509,11 @@
               <li><i></i><span>Furniture and handover</span><em>Upcoming</em></li>
             </ol>
           </div>
-          <a class="btn btn--light build__cta" href="#contact" data-contact-open aria-haspopup="dialog">Book a site visit</a>
+          <a class="btn btn--light build__cta" href="#contact" data-contact-open aria-haspopup="dialog" data-build-cta>Book a site visit</a>
         </div>
+      </div>
+      <div class="build__steps" role="tablist" aria-label="Construction month" data-build-steps>
+        <span class="build__track" aria-hidden="true"><i data-build-fill></i></span>
       </div>
     </section>
 
@@ -716,6 +720,6 @@
     <button type="button" class="lightbox__nav lightbox__next" data-lb-next aria-label="Next">→</button>
   </div>
 
-  <script src="main.js?v=20261209f"></script>
+  <script src="main.js?v=20261211a"></script>
 </body>
 </html>

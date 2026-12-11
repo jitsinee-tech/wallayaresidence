@@ -450,7 +450,7 @@
       <div class="build__main">
         <figure class="build__photo" aria-roledescription="carousel" aria-label="Site photos">
           <div class="build__slides" data-build-slides aria-live="polite"></div>
-          <p class="build__ph" data-build-ph hidden>Photo coming soon</p>
+          <div class="build__ph" data-build-ph hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p class="build__soon">Coming soon</p><p data-build-visit>Photos after the next site visit</p></div>
           <figcaption class="build__badge" data-build-badge>Latest update</figcaption>
           <div class="build__nav" data-build-nav>
             <span class="build__count" data-build-count>1 / 5</span>
@@ -463,14 +463,13 @@
           <p class="build__eyebrow">Construction update · <span data-build-step></span></p>
           <h2 class="build__title" data-build-title>[Headline]</h2>
           <p class="build__body" data-build-body>[What was built this month.]</p>
-          <a class="build__cta" href="#contact" data-contact-open aria-haspopup="dialog">Follow the build<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="build__cta" href="#contact" data-contact-open aria-haspopup="dialog"><span data-build-cta>Follow the build</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </div>
       <div class="build__line">
         <div class="build__months" role="tablist" aria-label="Construction month" data-build-months>
           <span class="build__track" aria-hidden="true"><i data-build-fill></i></span>
         </div>
-        <p class="build__ends"><span data-build-start>[Start]</span><span class="build__hint">Tap a month to see the site then</span><span data-build-end>[Handover]</span></p>
       </div>
     </section>
 

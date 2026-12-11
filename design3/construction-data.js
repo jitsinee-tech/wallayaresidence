@@ -4,6 +4,7 @@
  * (subfolder "Wallaya Residence Nai Harn" in each month), resized to 2000px and saved in assets/img/construction/.
  * Each month has 5 photos: 2026-MM.jpg (overview, 2000px) and 2026-MM-2.jpg … -5.jpg (1600px).
  * To add a month: drop its photos in that folder with the same names and raise HAS_PHOTO.
+ * The section shows only the last SHOW months (3) plus the month after them as "next".
  *
  * Each month's `text` comes from NOTES below (written from the photos) — ask the site team for the real figures
  * and a line on what was built that month.
@@ -29,22 +30,35 @@
   ];
   const HAS_PHOTO = 11; // January–November 2026 have photos; December's folder is still empty
 
-  window.WALLAYA_BUILD = {
-    now: HAS_PHOTO,
-    months: NAMES.map((name, k) => {
-      const mm = String(k + 1).padStart(2, '0');
-      const has = k < HAS_PHOTO;
-      return {
-        label: name.slice(0, 3),
-        date: `${name} 2026`,
-        title: has ? `The site in ${name}` : `${name} update coming soon`,
-        text: has
-          ? NOTES[k] + (TAKEN[k] ? ` Photos taken on ${TAKEN[k]}.` : '')
-          : 'The next aerial photo will appear here after the monthly site visit.',
-        // first photo is the overview; 2–5 are more aerial shots from the same visit
-        photos: has ? ['', '-2', '-3', '-4', '-5'].map(n => `../assets/img/construction/2026-${mm}${n}.jpg`) : [],
-        alt: has ? `Aerial view of the Wallaya Residence construction site, ${name} 2026` : ''
-      };
-    })
+  const SHOW = 3; // the section shows the last 3 months with photos, plus the next month
+
+  const month = k => {
+    const mm = String(k + 1).padStart(2, '0');
+    const name = NAMES[k];
+    return {
+      label: name.slice(0, 3),
+      date: `${name} 2026`,
+      title: `The site in ${name}`,
+      text: NOTES[k] + (TAKEN[k] ? ` Photos taken on ${TAKEN[k]}.` : ''),
+      // first photo is the overview; 2–5 are more aerial shots from the same visit
+      photos: ['', '-2', '-3', '-4', '-5'].map(n => `../assets/img/construction/2026-${mm}${n}.jpg`),
+      alt: `Aerial view of the Wallaya Residence construction site, ${name} 2026`
+    };
   };
+  const past = [];
+  for (let k = Math.max(0, HAS_PHOTO - SHOW); k < HAS_PHOTO; k++) past.push(month(k));
+  // The month after the latest photos (rolls over to January next year)
+  const nk = HAS_PHOTO % 12, ny = 2026 + Math.floor(HAS_PHOTO / 12);
+  const next = {
+    next: true,
+    label: NAMES[nk].slice(0, 3),
+    date: `${NAMES[nk]} ${ny}`,
+    title: 'Coming soon',
+    text: `The ${NAMES[nk]} update is coming soon. New aerial photos go up a few days after the end-of-month site visit. Leave your details and we will send them to you.`,
+    visit: `${NAMES[nk]} photos after the end-of-month site visit`,
+    photos: [],
+    alt: ''
+  };
+
+  window.WALLAYA_BUILD = { now: past.length, months: past.concat(next) };
 })();

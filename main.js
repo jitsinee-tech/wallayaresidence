@@ -656,13 +656,52 @@
   ];
   const buildEl = $('[data-build]');
   if (buildEl) {
-    const bImg = $('[data-build-img]', buildEl), bThumbs = $('[data-build-thumbs]', buildEl), bGrid = $('[data-build-grid]', buildEl);
+    const bImg = $('[data-build-img]', buildEl), bThumbs = $('[data-build-thumbs]', buildEl);
     const photos = k => { const mm = String(k + 1).padStart(2, '0'); return [`assets/img/construction/2026-${mm}.jpg`, ...[2, 3, 4, 5].map(n => `assets/img/construction/2026-${mm}-${n}.jpg`)]; };
     const LAST = BUILD.length - 1;
-    let bAt = LAST, bShot = 0;
-    if (bGrid) bGrid.innerHTML = BUILD.map(([name], k) => `<button type="button" data-build-month="${k}" aria-label="View ${name} 2026"><span class="build__frame"><img loading="lazy" src="${photos(k)[0]}" alt=""></span><span class="build__meta"><b>${name}</b>${k === LAST ? '<small>Latest</small>' : ''}</span></button>`).join('')
-      + (BUILD.length < 12 ? '<div class="build__soon" aria-label="December 2026, photo coming soon"><span class="build__frame"></span><span class="build__meta"><b>December</b><small>Coming soon</small></span></div>' : '');
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    // Show the last 3 months with photos, then the next month as "Coming soon"
+    const SHOW = 3, nk = BUILD.length % 12, ny = 2026 + Math.floor(BUILD.length / 12);
+    const steps = [];
+    for (let k = Math.max(0, BUILD.length - SHOW); k < BUILD.length; k++) steps.push({ k, label: BUILD[k][0].slice(0, 3), date: `${BUILD[k][0]} 2026`, sub: k === LAST ? 'Latest update' : 'Update' });
+    steps.push({ next: true, label: MONTHS[nk].slice(0, 3), date: `${MONTHS[nk]} ${ny}`, sub: 'Coming soon' });
+    const latest = steps.length - 2;
+    let bStep = latest, bAt = LAST, bShot = 0;
+    const photoEl = $('[data-build-photo]', buildEl), waitEl = $('[data-build-wait]', buildEl), ctaEl = $('[data-build-cta]', buildEl);
+    const stepsEl = $('[data-build-steps]', buildEl), ctaText = ctaEl.textContent;
+    stepsEl.style.setProperty('--n', steps.length);
+    $('[data-build-fill]', buildEl).style.width = `${latest / (steps.length - 1) * 100}%`;
+    const stepBtns = steps.map((st, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'tab');
+      if (st.next) b.classList.add('is-next'); else if (st.k === LAST) b.classList.add('is-latest');
+      b.setAttribute('aria-label', `${st.date}, ${st.sub.toLowerCase()}`);
+      b.innerHTML = `<i aria-hidden="true"></i><span>${st.label}</span><small>${st.sub}</small>`;
+      b.addEventListener('click', () => { bStep = i; if (!st.next) { bAt = st.k; bShot = 0; } bShow(); });
+      stepsEl.append(b);
+      return b;
+    });
+    stepsEl.addEventListener('keydown', e => {
+      const to = e.key === 'ArrowRight' ? Math.min(bStep + 1, steps.length - 1) : e.key === 'ArrowLeft' ? Math.max(bStep - 1, 0) : e.key === 'Home' ? 0 : e.key === 'End' ? steps.length - 1 : -1;
+      if (to < 0) return;
+      e.preventDefault(); stepBtns[to].click(); stepBtns[to].focus();
+    });
     const bShow = () => {
+      const st = steps[bStep];
+      stepBtns.forEach((b, i) => { b.setAttribute('aria-selected', String(i === bStep)); b.tabIndex = i === bStep ? 0 : -1; });
+      buildEl.classList.toggle('is-next', !!st.next);
+      bImg.hidden = !!st.next; waitEl.hidden = !st.next; bThumbs.hidden = !!st.next;
+      $('[data-build-taken]', buildEl).hidden = !!st.next;
+      if (st.next) {
+        const name = MONTHS[nk];
+        $('[data-build-visit]', buildEl).textContent = `${name} photos after the end-of-month site visit`;
+        $('[data-build-kicker]', buildEl).textContent = st.date;
+        $('[data-build-title]', buildEl).textContent = 'Coming soon';
+        $('[data-build-note]', buildEl).textContent = `The ${name} update is coming soon. New aerial photos go up a few days after the end-of-month site visit. Leave your details and we will send them to you.`;
+        ctaEl.textContent = 'Get the next update';
+        return;
+      }
+      ctaEl.textContent = ctaText;
       const [name, taken, note] = BUILD[bAt], list = photos(bAt);
       bImg.src = list[bShot]; bImg.alt = `Aerial view of the Wallaya Residence site, ${name} 2026${bShot ? `, photo ${bShot + 1}` : ''}`;
       $('[data-build-badge]', buildEl).textContent = `${bAt === LAST ? 'Latest update' : `${name} 2026`} · ${bShot + 1} / ${list.length}`;
@@ -671,16 +710,10 @@
       $('[data-build-note]', buildEl).textContent = note;
       $('[data-build-taken]', buildEl).textContent = `Photo taken ${taken}`;
       bThumbs.innerHTML = list.map((src, i) => `<button type="button" data-build-shot="${i}" aria-label="Photo ${i + 1} of ${list.length}" aria-pressed="${i === bShot}"><img loading="lazy" src="${src}" alt=""></button>`).join('');
-      if (bGrid) $$('[data-build-month]', bGrid).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.buildMonth === bAt)));
     };
     bThumbs.addEventListener('click', e => { const b = e.target.closest('[data-build-shot]'); if (b) { bShot = +b.dataset.buildShot; bShow(); } });
-    if (bGrid) bGrid.addEventListener('click', e => {
-      const b = e.target.closest('[data-build-month]'); if (!b) return;
-      bAt = +b.dataset.buildMonth; bShot = 0; bShow();
-      const top = $('.build__top', buildEl).getBoundingClientRect().top;
-      if (top < 0 || top > innerHeight * .6) $('.build__top', buildEl).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    });
-    $('[data-build-photo]', buildEl).addEventListener('click', () => {
+    photoEl.addEventListener('click', () => {
+      if (steps[bStep].next) return;
       const [name] = BUILD[bAt];
       openLb(photos(bAt).map((src, i) => ({ src, alt: `Wallaya Residence construction, ${name} 2026`, cap: `Construction · ${name} 2026 · ${i + 1} / 5` })), bShot);
     });
