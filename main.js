@@ -187,14 +187,14 @@
   /* Autoplay: one photo every few seconds, back to the first after the last.
      Pauses while hovered, focused, touched, off screen, in a hidden tab or with the album open; off for reduced motion. */
   const AUTO_MS = 4500, playBtn = $('[data-su-play]'), bar = $('[data-su-progress]');
-  let playing = !reduced, autoT = null, suInView = false, suHold = false;
+  let playing = !reduced, autoT = null, suInView = false, suHold = false, suTour = false;
   const setPlayBtn = () => { playBtn.setAttribute('aria-pressed', String(playing)); playBtn.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow'); playBtn.classList.toggle('is-paused', !playing); };
   const stripInView = () => { const r = strip.getBoundingClientRect(); return r.bottom > innerHeight * .25 && r.top < innerHeight * .75; };
   function autoplay() {
     clearTimeout(autoT);
     const albumEl = document.getElementById('album');
     suInView = stripInView();
-    const run = playing && suInView && !suHold && !document.hidden && (!albumEl || albumEl.hidden);
+    const run = playing && !suTour && suInView && !suHold && !document.hidden && (!albumEl || albumEl.hidden);
     bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
     bar.parentElement.classList.toggle('is-running', run);
     if (run) autoT = setTimeout(() => suGo(suAt === figs.length - 1 ? 0 : suAt + 1), AUTO_MS);
@@ -222,6 +222,26 @@
     if (touch) setTimeout(() => hold(false), 1500);
   });
   suGo(0);
+
+  /* Photos / 360° tour tabs. The tour iframe loads only when its tab is first opened. */
+  const suSec = $('#showunit'), suTabs = $$('[data-su-tab]'), tourPanel = $('#su-tour'), tourFrame = $('iframe', tourPanel);
+  const suProgress = $('.strip-progress');
+  const showSuTab = (name, focus) => {
+    suTour = name === 'tour';
+    suTabs.forEach(t => { const on = t.dataset.suTab === name; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    strip.hidden = suTour; suProgress.hidden = suTour; tourPanel.hidden = !suTour;
+    suSec.classList.toggle('is-tour', suTour);
+    if (suTour && !tourFrame.getAttribute('src')) tourFrame.src = tourFrame.dataset.src;
+    autoplay();
+  };
+  suTabs.forEach((t, i) => {
+    t.addEventListener('click', () => showSuTab(t.dataset.suTab));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      showSuTab(suTabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + suTabs.length) % suTabs.length].dataset.suTab, true);
+    });
+  });
 
   /* Album pop-up: show units and sales gallery, grouped by the caption text before " · " */
   const album = $('#album'), aImg = $('[data-album-img]', album), aCap = $('[data-album-cap]', album), aCount = $('[data-album-count]', album);
@@ -686,7 +706,8 @@
     ['August', '31 August 2026', 'The first slab is poured on the second block, with a concrete pump on site. New pile caps are started for the next block.'],
     ['September', '30 September 2026', 'A large slab is finished on the second block, and formwork for the floor above is set on part of the first block.'],
     ['October', '2 November 2026', 'Floor formwork is going up over the first block and walls are starting on the second. Excavation begins for the third block.'],
-    ['November', '30 November 2026', 'Ground-floor columns and walls are rising across the first two blocks, while the third block’s foundations are dug.']
+    ['November', '30 November 2026', 'Ground-floor columns and walls are rising across the first two blocks, while the third block’s foundations are dug.'],
+    ['December', 'December 2026', 'Columns now stand across the middle block and floor formwork covers much of the far block. At the road end, the third block’s foundations are going in behind sheet piling, with excavators and a concrete truck on site.']
   ];
   const buildEl = $('[data-build]');
   if (buildEl) {
