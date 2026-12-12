@@ -3,6 +3,9 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobile = matchMedia('(max-width: 860px)');
+  /* Page language: index.html is English, ru.html is Russian. tx(en, ru) picks the text for this page. */
+  const RU = document.documentElement.lang === 'ru';
+  const tx = (en, ru) => (RU ? ru : en);
 
   /* Header: switch pill style once past the hero */
   const header = $('#header');
@@ -98,7 +101,7 @@
   heroCtl.addEventListener('mouseleave', () => { heroHold = false; heroTick(); });
   heroCtl.addEventListener('focusin', () => { heroHold = true; heroTick(); });
   heroCtl.addEventListener('focusout', () => { heroHold = false; heroTick(); });
-  const setHeroPlay = () => { heroPlay.setAttribute('aria-pressed', String(heroPlaying)); heroPlay.setAttribute('aria-label', heroPlaying ? 'Pause slideshow' : 'Play slideshow'); heroPlay.classList.toggle('is-paused', !heroPlaying); };
+  const setHeroPlay = () => { heroPlay.setAttribute('aria-pressed', String(heroPlaying)); heroPlay.setAttribute('aria-label', heroPlaying ? tx('Pause slideshow', 'Остановить слайд-шоу') : tx('Play slideshow', 'Запустить слайд-шоу')); heroPlay.classList.toggle('is-paused', !heroPlaying); };
   heroPlay.addEventListener('click', () => { heroPlaying = !heroPlaying; setHeroPlay(); heroTick(); });
   let heroVisible = true;
   setInterval(() => { const v = hero.getBoundingClientRect().bottom > 120; if (v !== heroVisible) { heroVisible = v; heroTick(); } }, 1000);
@@ -188,7 +191,7 @@
      Pauses while hovered, focused, touched, off screen, in a hidden tab or with the album open; off for reduced motion. */
   const AUTO_MS = 4500, playBtn = $('[data-su-play]'), bar = $('[data-su-progress]');
   let playing = !reduced, autoT = null, suInView = false, suHold = false, suTour = false;
-  const setPlayBtn = () => { playBtn.setAttribute('aria-pressed', String(playing)); playBtn.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow'); playBtn.classList.toggle('is-paused', !playing); };
+  const setPlayBtn = () => { playBtn.setAttribute('aria-pressed', String(playing)); playBtn.setAttribute('aria-label', playing ? tx('Pause slideshow', 'Остановить слайд-шоу') : tx('Play slideshow', 'Запустить слайд-шоу')); playBtn.classList.toggle('is-paused', !playing); };
   const stripInView = () => { const r = strip.getBoundingClientRect(); return r.bottom > innerHeight * .25 && r.top < innerHeight * .75; };
   function autoplay() {
     clearTimeout(autoT);
@@ -304,7 +307,7 @@
   /* Masterplan: floors, clickable residences and detail card */
   const plan = $('[data-floor-plan]'), planImg = $('[data-plan-img]'), spots = $('[data-spots]');
   const floors = $$('[data-floor]');
-  const floorName = b => b.dataset.floor === 'g' ? 'ground floor' : `floor ${b.dataset.floor}`;
+  const floorName = b => b.dataset.floor === 'g' ? tx('ground floor', 'этаж G') : tx(`floor ${b.dataset.floor}`, `этаж ${b.dataset.floor}`);
   const TYPES = {
     studio: { name: 'Studio', size: '≈ 36 m²', swatch: '#e3cf55', plan: 'studio',
       intro: 'Open living and sleeping area with a kitchenette, a bathroom and a balcony.',
@@ -319,16 +322,31 @@
       intro: 'Corner residence with three bedrooms, two bathrooms and a large balcony.',
       rooms: [['Living + kitchen', '33.13 m²'], ['Master bedroom', '13.02 m²'], ['Bedrooms', '12.60 + 10.50 m²'], ['Bathrooms', '5.58 + 5.60 m²'], ['Balcony', '12.71 m²']] }
   };
+  if (RU) {
+    Object.assign(TYPES.studio, { name: 'Студия', size: '≈ 36 м²',
+      intro: 'Открытая гостиная-спальня с мини-кухней, ванной комнатой и балконом.',
+      rooms: [['Гостиная + спальня', '26,16 м²'], ['Ванная', '4,00 м²'], ['Балкон', '5,60 м²']] });
+    Object.assign(TYPES['1bed'], { name: '1 спальня', size: '≈ 54 м²',
+      intro: 'Кухня, гостиная и столовая зона, а также отдельная спальня с выходом на балкон.',
+      rooms: [['Гостиная', '29,70 м²'], ['Спальня', '13,86 м²'], ['Ванная', '4,81 м²'], ['Балкон', '5,40 м²']] });
+    Object.assign(TYPES['2bed'], { name: '2 спальни', size: '≈ 90 м²',
+      intro: 'Просторная семейная планировка с открытой гостиной-кухней и двумя балконами.',
+      rooms: [['Гостиная + кухня', '33,22 м²'], ['Главная спальня', '22,32 м²'], ['Спальня', '13,02 м²'], ['Ванные', '5,94 + 4,90 м²'], ['Балконы', '5,46 + 5,58 м²']] });
+    Object.assign(TYPES['3bed'], { name: '3 спальни', size: '≈ 94 м²',
+      intro: 'Угловая резиденция с тремя спальнями, двумя ванными и большим балконом.',
+      rooms: [['Гостиная + кухня', '33,13 м²'], ['Главная спальня', '13,02 м²'], ['Спальни', '12,60 + 10,50 м²'], ['Ванные', '5,58 + 5,60 м²'], ['Балкон', '12,71 м²']] });
+  }
   // Sales status from the Wallaya price list (WRNH-Pricelist-01.12.26); every other residence is available.
-  // TODO: update with each new price list.
-  const STATUS_UPDATED = '1 December 2026';
+  // TODO: update with each new price list (also the "Updated" date in index.html and ru.html).
+  const STATUS_DATE = '2026-12-01';
+  const STATUS_UPDATED = new Date(STATUS_DATE + 'T12:00').toLocaleDateString(tx('en-GB', 'ru-RU'), { day: 'numeric', month: 'long', year: 'numeric' });
   const RESERVED = 'A312 B115 B201 B214 B520 B605 B618 C205 C506'.split(' ');
   const SOLD = ('A204 A302 A303 A304 A306 A309 A402 A403 A406 A409 A410 A502 A503 A606 A607 A609 A610 A706 A707 A708 A709 '
     + 'B102 B104 B105 B108 B109 B110 B111 B112 B113 B114 B116 B117 B118 B119 B121 B203 B205 B208 B210 B211 B212 B213 B216 B219 B221 '
     + 'B301 B302 B303 B304 B305 B306 B308 B310 B311 B312 B314 B316 B318 B319 B320 B321 B401 B403 B404 B405 B408 B410 B411 B412 B414 B416 B418 B419 '
     + 'B420 B421 B501 B502 B503 B504 B505 B506 B508 B510 B512 B514 B516 B521 B619 B707 '
     + 'C101 C102 C103 C104 C105 C106 C107 C110 C201 C203 C204 C206 C207 C208 C303 C305 C306 C307 C308 C310 C403 C405 C406 C407 C408 C410 C505 C507 C510 C606 C607 C706').split(' ');
-  const STATUS = { available: 'Available', reserved: 'Reserved', sold: 'Sold' };
+  const STATUS = tx({ available: 'Available', reserved: 'Reserved', sold: 'Sold' }, { available: 'Свободно', reserved: 'Бронь', sold: 'Продано' });
   const statusOf = id => SOLD.includes(id) ? 'sold' : RESERVED.includes(id) ? 'reserved' : 'available';
 
   // Residences on each floor plan, measured on a 1400 × 989 copy of the plan images.
@@ -381,20 +399,20 @@
     card.classList.add('is-swap');
     clearTimeout(swapT);
     swapT = setTimeout(() => {
-      uc('id').textContent = `Residence ${id}`;
+      uc('id').textContent = tx(`Residence ${id}`, `Резиденция ${id}`);
       uc('name').textContent = t.name;
       uc('size').textContent = t.size;
-      uc('loc').textContent = `Building ${id[0]}, Floor ${fl}`;
+      uc('loc').textContent = tx(`Building ${id[0]}, Floor ${fl}`, `Корпус ${id[0]}, этаж ${fl}`);
       const st = statusOf(id), n = +id.slice(2);
       uc('status').textContent = STATUS[st];
       uc('status').dataset.status = st;
       uc('pool').hidden = !(fl === '1' && ((id[0] === 'B' && n >= 7 && n <= 17) || (id[0] === 'C' && n <= 5)));
       uc('plan').closest('figure').hidden = !t.plan;
-      if (t.plan) { uc('plan').src = `assets/plans/2026-11/${t.plan}.jpg`; uc('plan').alt = `${t.name}, ${t.size}: 3D floor plan with room sizes and interior renders`; }
+      if (t.plan) { uc('plan').src = `assets/plans/2026-11/${t.plan}.jpg`; uc('plan').alt = tx(`${t.name}, ${t.size}: 3D floor plan with room sizes and interior renders`, `${t.name}, ${t.size}: 3D-планировка с площадями комнат и интерьерами`); }
       uc('intro').textContent = t.intro;
       uc('rooms').innerHTML = t.rooms.map(([n, a]) => `<li><span>${n}</span><span>${a}</span></li>`).join('');
-      uc('ask').textContent = `Ask about ${id}`;
-      uc('ask').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hello, I'd like to know more about residence ${id} (${t.name}) at Wallaya Residence Nai Harn.`)}`;
+      uc('ask').textContent = tx(`Ask about ${id}`, `Узнать о ${id}`);
+      uc('ask').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(tx(`Hello, I'd like to know more about residence ${id} (${t.name}) at Wallaya Residence Nai Harn.`, `Здравствуйте! Хочу узнать больше о резиденции ${id} (${t.name}) в Wallaya Residence Nai Harn.`))}`;
       card.classList.remove('is-swap');
     }, 180);
   };
@@ -409,26 +427,26 @@
   const drawSpots = fl => {
     const list = UNITS[fl] || [];
     spots.innerHTML = list.map(([id, x1, x2, y1, y2, t]) =>
-      `<button type="button" class="spot is-${statusOf(id)}" data-id="${id}" data-type="${t}" aria-pressed="${id === picked}" aria-label="Residence ${id}, ${TYPES[t].name}, ${TYPES[t].size}, ${STATUS[statusOf(id)]}" style="left:${(x1 / 14).toFixed(2)}%;top:${(y1 / 9.89).toFixed(2)}%;width:${((x2 - x1) / 14).toFixed(2)}%;height:${((y2 - y1) / 9.89).toFixed(2)}%"><b aria-hidden="true">${id.slice(2)}</b></button>`).join('');
+      `<button type="button" class="spot is-${statusOf(id)}" data-id="${id}" data-type="${t}" aria-pressed="${id === picked}" aria-label="${tx('Residence', 'Резиденция')} ${id}, ${TYPES[t].name}, ${TYPES[t].size}, ${STATUS[statusOf(id)]}" style="left:${(x1 / 14).toFixed(2)}%;top:${(y1 / 9.89).toFixed(2)}%;width:${((x2 - x1) / 14).toFixed(2)}%;height:${((y2 - y1) / 9.89).toFixed(2)}%"><b aria-hidden="true">${id.slice(2)}</b></button>`).join('');
     unitList.innerHTML = [...list].sort((a, b) => a[0].localeCompare(b[0])).map(([id, , , , , t]) =>
       `<button type="button" class="unit-pill is-${statusOf(id)}" data-id="${id}" data-type="${t}" aria-pressed="${id === picked}"><b>${id}</b><span>${TYPES[t].name} · ${STATUS[statusOf(id)]}</span></button>`).join('');
     typesBox.innerHTML = Object.entries(TYPES).map(([k, t]) => {
       const n = list.filter(u => u[5] === k).length;
       return n ? `<button type="button" class="type-chip" data-type="${k}" aria-pressed="false"><i style="background:${t.swatch}"></i>${t.name} <small>· ${n}</small></button>` : '';
     }).join('');
-    floorTitle.textContent = fl === 'g' ? 'Ground floor · parking' : `Floor ${fl}`;
+    floorTitle.textContent = fl === 'g' ? tx('Ground floor · parking', 'Этаж G · парковка') : tx(`Floor ${fl}`, `Этаж ${fl}`);
     card.classList.toggle('is-empty', !list.length);
     const count = k => list.filter(u => statusOf(u[0]) === k).length;
     const pct = k => (count(k) / list.length * 100).toFixed(1);
     planStatus.innerHTML = list.length
       ? `<span class="plan-status__bar" aria-hidden="true">${Object.keys(STATUS).map(k => `<span class="is-${k}" style="width:${pct(k)}%"></span>`).join('')}</span>`
-        + `<span class="plan-status__text"><span class="plan-status__keys">${Object.keys(STATUS).map(k => `<span class="is-${k}"><i></i><b>${count(k)}</b> ${STATUS[k].toLowerCase()}</span>`).join('')}</span><span>${Math.round(count('sold') / list.length * 100)}% sold · updated ${STATUS_UPDATED}</span></span>`
+        + `<span class="plan-status__text"><span class="plan-status__keys">${Object.keys(STATUS).map(k => `<span class="is-${k}"><i></i><b>${count(k)}</b> ${STATUS[k].toLowerCase()}</span>`).join('')}</span><span>${Math.round(count('sold') / list.length * 100)}${tx(`% sold · updated ${STATUS_UPDATED}`, `% продано · обновлено ${STATUS_UPDATED}`)}</span></span>`
       : '';
     if (!list.length) {
-      uc('id').textContent = 'Ground floor';
-      uc('name').textContent = 'Parking and services';
-      uc('note').textContent = 'There are no residences on this floor. Choose floors 1 to 7 to explore the residences.';
-    } else uc('note').textContent = 'Tap any residence on the plan to see its details.';
+      uc('id').textContent = tx('Ground floor', 'Этаж G');
+      uc('name').textContent = tx('Parking and services', 'Парковка и сервисные помещения');
+      uc('note').textContent = tx('There are no residences on this floor. Choose floors 1 to 7 to explore the residences.', 'На этом этаже нет резиденций. Выберите этаж с 1 по 7.');
+    } else uc('note').textContent = tx('Tap any residence on the plan to see its details.', 'Нажмите на любую резиденцию на плане, чтобы увидеть подробности.');
     applyFilter();
   };
 
@@ -454,7 +472,7 @@
     if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: b.offsetLeft - (rail.clientWidth - b.offsetWidth) / 2 });
     floor = b.dataset.floor;
     planImg.src = `assets/masterplan/floor-${floor}.jpg`;
-    planImg.alt = `Masterplan, ${floorName(b)}`;
+    planImg.alt = `${tx('Masterplan', 'Генплан')}, ${floorName(b)}`;
     filter = null;
     // Keep the same spot when changing floors (B104 → B204), else the first residence on the floor
     const list = UNITS[floor] || [];
@@ -472,14 +490,14 @@
     const stage = $('[data-mp-stage]', dlg), canvas = $('[data-mp-canvas]', dlg), mImg = $('[data-mp-img]', dlg);
     const mCard = $('[data-mp-card]', dlg), legend = $('[data-mp-legend]', dlg), zoomLabel = $('[data-mp-zoomlabel]', dlg);
     const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-    const flName = f => (f === 'g' ? 'Ground floor' : `Floor ${f}`);
+    const flName = f => (f === 'g' ? tx('Ground floor', 'Этаж G') : tx(`Floor ${f}`, `Этаж ${f}`));
     let mf = '1', zoom = 1, mSel = null;
     const floorBtns = FLOORS.map(f => {
       const li = document.createElement('li'), b = document.createElement('button');
       const all = UNITS[f] || [], n = all.filter(u => statusOf(u[0]) === 'available').length;
       b.type = 'button';
-      b.setAttribute('aria-label', f === 'g' ? 'Ground floor, parking and lobby' : `Floor ${f}, ${n} of ${all.length} available`);
-      b.innerHTML = `<b aria-hidden="true">${f === 'g' ? 'G' : f}</b><span class="mp__fl"><span class="mp__flrow"><strong>${flName(f)}</strong><span>${f === 'g' ? 'Parking' : n + ' / ' + all.length}</span></span><span class="mp__bar" aria-hidden="true"><i style="width:${all.length ? Math.round(n / all.length * 100) : 0}%"></i></span></span>`;
+      b.setAttribute('aria-label', f === 'g' ? tx('Ground floor, parking and lobby', 'Этаж G, парковка и лобби') : tx(`Floor ${f}, ${n} of ${all.length} available`, `Этаж ${f}, свободно ${n} из ${all.length}`));
+      b.innerHTML = `<b aria-hidden="true">${f === 'g' ? 'G' : f}</b><span class="mp__fl"><span class="mp__flrow"><strong>${flName(f)}</strong><span>${f === 'g' ? tx('Parking', 'Парковка') : n + ' / ' + all.length}</span></span><span class="mp__bar" aria-hidden="true"><i style="width:${all.length ? Math.round(n / all.length * 100) : 0}%"></i></span></span>`;
       b.addEventListener('click', () => setFloor(f));
       li.append(b); $('[data-mp-floors]', dlg).append(li);
       return b;
@@ -512,23 +530,25 @@
       const dot = $(`.mp-dot[data-id="${id}"]`, canvas);
       if (dot && stage.scrollWidth > stage.clientWidth) stage.scrollLeft = dot.offsetLeft + canvas.offsetLeft - stage.clientWidth / 2;
       $('[data-mp-id]', dlg).textContent = id;
-      $('[data-mp-where]', dlg).textContent = `Building ${id[0]} · Floor ${mf}`;
+      $('[data-mp-where]', dlg).textContent = tx(`Building ${id[0]} · Floor ${mf}`, `Корпус ${id[0]} · этаж ${mf}`);
       const pill = $('[data-mp-status]', dlg);
       pill.textContent = STATUS[st]; pill.dataset.status = st;
       $('[data-mp-type]', dlg).textContent = t.name;
       $('[data-mp-size]', dlg).textContent = t.size;
       const cta = $('[data-mp-cta]', dlg);
       cta.href = wa(st === 'available'
-        ? `Hello, I'm interested in residence ${id} (${t.name}, Building ${id[0]}, floor ${mf}) at Wallaya Residence Nai Harn.`
-        : `Hello, residence ${id} at Wallaya Residence Nai Harn is ${STATUS[st].toLowerCase()}. Please tell me about similar ${t.name.toLowerCase()} homes.`);
-      cta.textContent = st === 'available' ? `Ask about ${id}` : st === 'reserved' ? 'Join the waitlist' : 'Ask for similar homes';
-      $('[data-mp-layout]', dlg).textContent = `See the ${t.name.toLowerCase()} layout`;
+        ? tx(`Hello, I'm interested in residence ${id} (${t.name}, Building ${id[0]}, floor ${mf}) at Wallaya Residence Nai Harn.`,
+          `Здравствуйте! Меня интересует резиденция ${id} (${t.name}, корпус ${id[0]}, этаж ${mf}) в Wallaya Residence Nai Harn.`)
+        : tx(`Hello, residence ${id} at Wallaya Residence Nai Harn is ${STATUS[st].toLowerCase()}. Please tell me about similar ${t.name.toLowerCase()} homes.`,
+          `Здравствуйте! Резиденция ${id} в Wallaya Residence Nai Harn уже ${st === 'sold' ? 'продана' : 'забронирована'}. Расскажите, пожалуйста, о похожих вариантах (${t.name}).`));
+      cta.textContent = st === 'available' ? tx(`Ask about ${id}`, `Узнать о ${id}`) : st === 'reserved' ? tx('Join the waitlist', 'Встать в лист ожидания') : tx('Ask for similar homes', 'Похожие варианты');
+      $('[data-mp-layout]', dlg).textContent = tx(`See the ${t.name.toLowerCase()} layout`, `Планировка: ${t.name}`);
     };
     const setFloor = f => {
       mf = f; zoom = 1; showCard(null);
       floorBtns.forEach((b, i) => b.setAttribute('aria-current', String(FLOORS[i] === f)));
       mImg.src = `assets/masterplan/floor-${f}.jpg`;
-      mImg.alt = `Masterplan, ${flName(f).toLowerCase()}`;
+      mImg.alt = `${tx('Masterplan', 'Генплан')}, ${flName(f).toLowerCase()}`;
       $('[data-mp-title]', dlg).textContent = flName(f);
       $$('.mp-dot', canvas).forEach(d => d.remove());
       const here = UNITS[f] || [];
@@ -548,10 +568,12 @@
       });
       const n = here.filter(u => statusOf(u[0]) === 'available').length;
       legend.hidden = !here.length;
-      $('[data-mp-sub]', dlg).innerHTML = f === 'g' ? 'Parking, lobby and services' : `${n} of ${here.length} residences available<span class="mp__keys"> · Use ← → to change floor</span>`;
+      $('[data-mp-sub]', dlg).innerHTML = f === 'g' ? tx('Parking, lobby and services', 'Парковка, лобби и сервисные помещения') : tx(`${n} of ${here.length} residences available<span class="mp__keys"> · Use ← → to change floor</span>`, `Свободно ${n} из ${here.length} резиденций<span class="mp__keys"> · Клавиши ← → меняют этаж</span>`);
       const fc = $('[data-mp-floorcta]', dlg);
-      fc.textContent = f === 'g' ? 'Ask about parking' : `Ask about floor ${f}`;
-      fc.href = wa(f === 'g' ? 'Hello, I have a question about parking at Wallaya Residence Nai Harn.' : `Hello, I'd like to know about the available residences on floor ${f} at Wallaya Residence Nai Harn.`);
+      fc.textContent = f === 'g' ? tx('Ask about parking', 'Узнать о парковке') : tx(`Ask about floor ${f}`, `Узнать об этаже ${f}`);
+      fc.href = wa(f === 'g'
+        ? tx('Hello, I have a question about parking at Wallaya Residence Nai Harn.', 'Здравствуйте! У меня вопрос о парковке в Wallaya Residence Nai Harn.')
+        : tx(`Hello, I'd like to know about the available residences on floor ${f} at Wallaya Residence Nai Harn.`, `Здравствуйте! Хочу узнать о свободных резиденциях на ${f}-м этаже Wallaya Residence Nai Harn.`));
       fit(); stage.scrollTo((stage.scrollWidth - stage.clientWidth) / 2, 0);
     };
     $$('[data-mp-zoom]', dlg).forEach(b => b.addEventListener('click', () => {
@@ -589,7 +611,7 @@
     dlg.addEventListener('close', () => (document.body.style.overflow = ''));
   } else {
     $('[data-plan-zoom]').addEventListener('click', () => {
-      const items = floors.map(b => ({ src: `assets/masterplan/floor-${b.dataset.floor}.jpg`, alt: `Masterplan, ${floorName(b)}`, cap: `Masterplan, ${floorName(b)}` }));
+      const items = floors.map(b => ({ src: `assets/masterplan/floor-${b.dataset.floor}.jpg`, alt: `${tx('Masterplan', 'Генплан')}, ${floorName(b)}`, cap: `${tx('Masterplan', 'Генплан')}, ${floorName(b)}` }));
       openLb(items, floors.findIndex(b => b.getAttribute('aria-selected') === 'true'));
     });
   }
@@ -603,7 +625,7 @@
     totalAvail += avail;
     $('[data-floor-avail]', b).textContent = list.length ? avail : '–';
     $('[data-floor-bar]', b).style.width = list.length ? `${Math.round(avail / list.length * 100)}%` : '0%';
-    b.setAttribute('aria-label', list.length ? `Floor ${b.dataset.floor}, ${avail} of ${list.length} residences available` : 'Ground floor, parking');
+    b.setAttribute('aria-label', list.length ? tx(`Floor ${b.dataset.floor}, ${avail} of ${list.length} residences available`, `Этаж ${b.dataset.floor}, свободно ${avail} из ${list.length} резиденций`) : tx('Ground floor, parking', 'Этаж G, парковка'));
   });
   $('[data-total-avail]').textContent = totalAvail;
   $('[data-status-date]').textContent = STATUS_UPDATED;
@@ -627,21 +649,22 @@
     const d = new FormData(form);
     if (d.get('_honey')) return; // filled by bots only
     const label = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Sending…';
+    btn.disabled = true; btn.textContent = tx('Sending…', 'Отправка…');
     status.classList.remove('is-error');
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: subject, _template: 'table', _captcha: 'false', ...fields })
+        body: JSON.stringify({ _subject: RU ? `[RU] ${subject}` : subject, _template: 'table', _captcha: 'false', ...fields, ...(RU ? { Language: 'Russian (reply in Russian)' } : {}) })
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || String(out.success) === 'false') throw new Error(out.message || res.status);
-      status.textContent = 'Thank you! Your message has been sent. The Wallaya team will reply soon.';
+      status.textContent = tx('Thank you! Your message has been sent. The Wallaya team will reply soon.', 'Спасибо! Сообщение отправлено. Команда Wallaya скоро ответит.');
       form.reset();
     } catch (err) {
       status.classList.add('is-error');
-      status.innerHTML = `Sorry, the message could not be sent. Please email <a href="mailto:${FORM_EMAIL}">${FORM_EMAIL}</a> or <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">chat on WhatsApp</a>.`;
+      status.innerHTML = tx(`Sorry, the message could not be sent. Please email <a href="mailto:${FORM_EMAIL}">${FORM_EMAIL}</a> or <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">chat on WhatsApp</a>.`,
+        `Не удалось отправить сообщение. Напишите на <a href="mailto:${FORM_EMAIL}">${FORM_EMAIL}</a> или <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">в WhatsApp</a>.`);
     } finally {
       btn.disabled = false; btn.textContent = label;
     }
@@ -694,8 +717,8 @@
   /* Construction update: latest month first, any month from the grid.
      Photos: assets/img/construction/2026-MM.jpg (overview) and 2026-MM-2.jpg … -5.jpg.
      Notes are written from the aerial photos only: ask the site team to confirm before launch.
-     To add a month: add its photos and one line below. */
-  const BUILD = [
+     To add a month: add its photos and one line to BUILD_EN and to BUILD_RU below. */
+  const BUILD_EN = [
     ['January', '29 January 2026', 'Site cleared and fenced, with precast piles stacked ready to drive. Foundation work has started at the far end.'],
     ['February', '2 March 2026', 'Foundations and retaining walls are taking shape on the first block, and more piles are stacked for the next ones.'],
     ['March', '29 March 2026', 'The first block’s lower-level slab is poured and its outer walls are going up. The rest of the site is levelled.'],
@@ -709,17 +732,34 @@
     ['November', '30 November 2026', 'Ground-floor columns and walls are rising across the first two blocks, while the third block’s foundations are dug.'],
     ['December', 'December 2026', 'Columns now stand across the middle block and floor formwork covers much of the far block. At the road end, the third block’s foundations are going in behind sheet piling, with excavators and a concrete truck on site.']
   ];
+  // Russian: the same months, in the same order (month name, date the photos were taken, note)
+  const BUILD_RU = [
+    ['Январь', '29 января 2026', 'Участок расчищен и огорожен, сборные сваи сложены и готовы к забивке. В дальнем конце начались работы по фундаменту.'],
+    ['Февраль', '2 марта 2026', 'На первом корпусе формируются фундаменты и подпорные стены, для следующих корпусов складируются новые сваи.'],
+    ['Март', '29 марта 2026', 'Плита нижнего уровня первого корпуса залита, возводятся наружные стены. Остальная часть участка выровнена.'],
+    ['Апрель', '28 апреля 2026', 'На первом корпусе растут стены и колонны, следующий участок готовят под фундаменты.'],
+    ['Май', 'май 2026', 'Нижний этаж первого корпуса обретает форму. Для второго корпуса вырыта длинная траншея и залиты первые ростверки.'],
+    ['Июнь', '29 июня 2026', 'Вдоль второго корпуса залиты ростверки и фундаментные балки. На первом корпусе установлены выпуски арматуры под колонны.'],
+    ['Июль', '31 июля 2026', 'Подпорные стены вокруг первого корпуса завершены, растут колонны, на нижнем этаже уложена арматура.'],
+    ['Август', '31 августа 2026', 'На втором корпусе залита первая плита, на площадке работает бетононасос. Начаты ростверки следующего корпуса.'],
+    ['Сентябрь', '30 сентября 2026', 'На втором корпусе завершена большая плита, на части первого корпуса установлена опалубка следующего перекрытия.'],
+    ['Октябрь', '2 ноября 2026', 'Над первым корпусом монтируется опалубка перекрытия, на втором начинают возводить стены. Начата выемка грунта под третий корпус.'],
+    ['Ноябрь', '30 ноября 2026', 'Колонны и стены первого этажа растут на первых двух корпусах, под третий корпус роют котлован.'],
+    ['Декабрь', 'декабрь 2026', 'Колонны стоят по всему среднему корпусу, опалубка перекрытий покрывает большую часть дальнего корпуса. У дороги за шпунтовым ограждением идут работы по фундаменту третьего корпуса, на площадке экскаваторы и бетоновоз.']
+  ];
+  const BUILD = tx(BUILD_EN, BUILD_RU);
   const buildEl = $('[data-build]');
   if (buildEl) {
     const bImg = $('[data-build-img]', buildEl), bThumbs = $('[data-build-thumbs]', buildEl);
     const photos = k => { const mm = String(k + 1).padStart(2, '0'); return [`assets/img/construction/2026-${mm}.jpg`, ...[2, 3, 4, 5].map(n => `assets/img/construction/2026-${mm}-${n}.jpg`)]; };
     const LAST = BUILD.length - 1;
-    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MONTHS = tx(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь']);
     // Show the last 3 months with photos, then the next month as "Coming soon"
     const SHOW = 3, nk = BUILD.length % 12, ny = 2026 + Math.floor(BUILD.length / 12);
     const steps = [];
-    for (let k = Math.max(0, BUILD.length - SHOW); k < BUILD.length; k++) steps.push({ k, label: BUILD[k][0].slice(0, 3), date: `${BUILD[k][0]} 2026`, sub: k === LAST ? 'Latest update' : 'Update' });
-    steps.push({ next: true, label: MONTHS[nk].slice(0, 3), date: `${MONTHS[nk]} ${ny}`, sub: 'Coming soon' });
+    for (let k = Math.max(0, BUILD.length - SHOW); k < BUILD.length; k++) steps.push({ k, label: BUILD[k][0].slice(0, 3), date: `${BUILD[k][0]} 2026`, sub: k === LAST ? tx('Latest update', 'Последнее') : tx('Update', 'Обновление') });
+    steps.push({ next: true, label: MONTHS[nk].slice(0, 3), date: `${MONTHS[nk]} ${ny}`, sub: tx('Coming soon', 'Скоро') });
     const latest = steps.length - 2;
     let bStep = latest, bAt = LAST, bShot = 0;
     const photoEl = $('[data-build-photo]', buildEl), waitEl = $('[data-build-wait]', buildEl), ctaEl = $('[data-build-cta]', buildEl);
@@ -749,28 +789,29 @@
       $('[data-build-taken]', buildEl).hidden = !!st.next;
       if (st.next) {
         const name = MONTHS[nk];
-        $('[data-build-visit]', buildEl).textContent = `${name} photos after the end-of-month site visit`;
+        $('[data-build-visit]', buildEl).textContent = tx(`${name} photos after the end-of-month site visit`, `Фото за ${name.toLowerCase()} — после выезда на объект в конце месяца`);
         $('[data-build-kicker]', buildEl).textContent = st.date;
-        $('[data-build-title]', buildEl).textContent = 'Coming soon';
-        $('[data-build-note]', buildEl).textContent = `The ${name} update is coming soon. New aerial photos go up a few days after the end-of-month site visit. Leave your details and we will send them to you.`;
-        ctaEl.textContent = 'Get the next update';
+        $('[data-build-title]', buildEl).textContent = tx('Coming soon', 'Скоро');
+        $('[data-build-note]', buildEl).textContent = tx(`The ${name} update is coming soon. New aerial photos go up a few days after the end-of-month site visit. Leave your details and we will send them to you.`,
+          `Обновление за ${name.toLowerCase()} скоро появится. Новые аэрофото публикуются через несколько дней после выезда на объект в конце месяца. Оставьте контакты, и мы пришлём их вам.`);
+        ctaEl.textContent = tx('Get the next update', 'Получить следующее обновление');
         return;
       }
       ctaEl.textContent = ctaText;
       const [name, taken, note] = BUILD[bAt], list = photos(bAt);
-      bImg.src = list[bShot]; bImg.alt = `Aerial view of the Wallaya Residence site, ${name} 2026${bShot ? `, photo ${bShot + 1}` : ''}`;
-      $('[data-build-badge]', buildEl).textContent = `${bAt === LAST ? 'Latest update' : `${name} 2026`} · ${bShot + 1} / ${list.length}`;
-      $('[data-build-kicker]', buildEl).textContent = bAt === LAST ? 'Latest update' : `Month ${bAt + 1} of construction`;
+      bImg.src = list[bShot]; bImg.alt = tx(`Aerial view of the Wallaya Residence site, ${name} 2026${bShot ? `, photo ${bShot + 1}` : ''}`, `Аэрофото стройплощадки Wallaya Residence, ${name.toLowerCase()} 2026${bShot ? `, фото ${bShot + 1}` : ''}`);
+      $('[data-build-badge]', buildEl).textContent = `${bAt === LAST ? tx('Latest update', 'Последнее обновление') : `${name} 2026`} · ${bShot + 1} / ${list.length}`;
+      $('[data-build-kicker]', buildEl).textContent = bAt === LAST ? tx('Latest update', 'Последнее обновление') : tx(`Month ${bAt + 1} of construction`, `${bAt + 1}-й месяц строительства`);
       $('[data-build-title]', buildEl).textContent = `${name} 2026`;
       $('[data-build-note]', buildEl).textContent = note;
-      $('[data-build-taken]', buildEl).textContent = `Photo taken ${taken}`;
-      bThumbs.innerHTML = list.map((src, i) => `<button type="button" data-build-shot="${i}" aria-label="Photo ${i + 1} of ${list.length}" aria-pressed="${i === bShot}"><img loading="lazy" src="${src}" alt=""></button>`).join('');
+      $('[data-build-taken]', buildEl).textContent = tx(`Photo taken ${taken}`, `Дата съёмки: ${taken}`);
+      bThumbs.innerHTML = list.map((src, i) => `<button type="button" data-build-shot="${i}" aria-label="${tx(`Photo ${i + 1} of ${list.length}`, `Фото ${i + 1} из ${list.length}`)}" aria-pressed="${i === bShot}"><img loading="lazy" src="${src}" alt=""></button>`).join('');
     };
     bThumbs.addEventListener('click', e => { const b = e.target.closest('[data-build-shot]'); if (b) { bShot = +b.dataset.buildShot; bShow(); } });
     photoEl.addEventListener('click', () => {
       if (steps[bStep].next) return;
       const [name] = BUILD[bAt];
-      openLb(photos(bAt).map((src, i) => ({ src, alt: `Wallaya Residence construction, ${name} 2026`, cap: `Construction · ${name} 2026 · ${i + 1} / 5` })), bShot);
+      openLb(photos(bAt).map((src, i) => ({ src, alt: tx(`Wallaya Residence construction, ${name} 2026`, `Строительство Wallaya Residence, ${name.toLowerCase()} 2026`), cap: `${tx('Construction', 'Строительство')} · ${name} 2026 · ${i + 1} / 5` })), bShot);
     });
     bShow();
   }
@@ -876,7 +917,7 @@
       [/where|location|beach|nai harn|rawai|airport|map|где|располож|пляж|най харн|равай|раваи|аэропорт|карт|哪里|位置|海滩|奈汉|拉威|机场|地图/i, 'where']
     ];
     const navLang = (navigator.language || '').toLowerCase().slice(0, 2);
-    let lang = localStorage.getItem('wallaya-chat-lang');
+    let lang = RU ? 'ru' : localStorage.getItem('wallaya-chat-lang');
     if (!T[lang]) lang = T[navLang] ? navLang : 'en';
     const L = () => T[lang];
     const val = v => (typeof v === 'function' ? v() : v);
