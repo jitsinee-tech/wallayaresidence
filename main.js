@@ -720,32 +720,32 @@
      To add a month: add its photos and one line to BUILD_EN and to BUILD_RU below. */
   const BUILD_EN = [
     ['January', '29 January 2026', 'Site cleared and fenced. Foundation work begins.'],
-    ['February', '2 March 2026', 'First block: foundations under way.'],
-    ['March', '29 March 2026', 'First block: foundations complete, base poured.'],
-    ['April', '28 April 2026', 'First block: structure starts to rise.'],
-    ['May', 'May 2026', 'Second block: foundations begin.'],
-    ['June', '29 June 2026', 'Second block: foundations under way.'],
-    ['July', '31 July 2026', 'First block: lower level complete.'],
-    ['August', '31 August 2026', 'Second block: base poured.'],
-    ['September', '30 September 2026', 'Second block: base complete.'],
-    ['October', '2 November 2026', 'First block: next floor under way. Third block: digging begins.'],
-    ['November', '30 November 2026', 'First and second blocks: ground-floor structure rising.'],
-    ['December', 'December 2026', 'Second block: ground-floor structure in place. Third block: foundations under way.']
+    ['February', '2 March 2026', 'Building C: foundations under way.'],
+    ['March', '29 March 2026', 'Building C: foundations complete, base poured.'],
+    ['April', '28 April 2026', 'Building C: structure starts to rise.'],
+    ['May', 'May 2026', 'Building B: foundations begin.'],
+    ['June', '29 June 2026', 'Building B: foundations under way.'],
+    ['July', '31 July 2026', 'Building C: lower level complete.'],
+    ['August', '31 August 2026', 'Building B: base poured.'],
+    ['September', '30 September 2026', 'Building B: base complete.'],
+    ['October', '2 November 2026', 'Building C: next floor under way. Building A: digging begins.'],
+    ['November', '30 November 2026', 'Buildings B and C: ground-floor structure rising.'],
+    ['December', 'December 2026', 'Building B: ground-floor structure in place. Building A: foundations under way.']
   ];
   // Russian: the same months, in the same order (month name, date the photos were taken, note)
   const BUILD_RU = [
     ['Январь', '29 января 2026', 'Участок расчищен и огорожен. Начаты работы по фундаменту.'],
-    ['Февраль', '2 марта 2026', 'Первый корпус: идёт фундамент.'],
-    ['Март', '29 марта 2026', 'Первый корпус: фундамент готов, залито основание.'],
-    ['Апрель', '28 апреля 2026', 'Первый корпус: начинает расти каркас.'],
-    ['Май', 'май 2026', 'Второй корпус: начат фундамент.'],
-    ['Июнь', '29 июня 2026', 'Второй корпус: идёт фундамент.'],
-    ['Июль', '31 июля 2026', 'Первый корпус: нижний уровень готов.'],
-    ['Август', '31 августа 2026', 'Второй корпус: залито основание.'],
-    ['Сентябрь', '30 сентября 2026', 'Второй корпус: основание готово.'],
-    ['Октябрь', '2 ноября 2026', 'Первый корпус: идёт следующий этаж. Третий корпус: начаты земляные работы.'],
-    ['Ноябрь', '30 ноября 2026', 'Первый и второй корпуса: растёт каркас первого этажа.'],
-    ['Декабрь', 'декабрь 2026', 'Второй корпус: каркас первого этажа готов. Третий корпус: идёт фундамент.']
+    ['Февраль', '2 марта 2026', 'Корпус C: идёт фундамент.'],
+    ['Март', '29 марта 2026', 'Корпус C: фундамент готов, залито основание.'],
+    ['Апрель', '28 апреля 2026', 'Корпус C: начинает расти каркас.'],
+    ['Май', 'май 2026', 'Корпус B: начат фундамент.'],
+    ['Июнь', '29 июня 2026', 'Корпус B: идёт фундамент.'],
+    ['Июль', '31 июля 2026', 'Корпус C: нижний уровень готов.'],
+    ['Август', '31 августа 2026', 'Корпус B: залито основание.'],
+    ['Сентябрь', '30 сентября 2026', 'Корпус B: основание готово.'],
+    ['Октябрь', '2 ноября 2026', 'Корпус C: идёт следующий этаж. Корпус A: начаты земляные работы.'],
+    ['Ноябрь', '30 ноября 2026', 'Корпуса B и C: растёт каркас первого этажа.'],
+    ['Декабрь', 'декабрь 2026', 'Корпус B: каркас первого этажа готов. Корпус A: идёт фундамент.']
   ];
   const BUILD = tx(BUILD_EN, BUILD_RU);
   const buildEl = $('[data-build]');
