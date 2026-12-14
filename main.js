@@ -719,33 +719,33 @@
      Notes are written from the aerial photos only: ask the site team to confirm before launch.
      To add a month: add its photos and one line to BUILD_EN and to BUILD_RU below. */
   const BUILD_EN = [
-    ['January', '29 January 2026', 'Site cleared and fenced, with precast piles stacked ready to drive. Foundation work has started at the far end.'],
-    ['February', '2 March 2026', 'Foundations and retaining walls are taking shape on the first block, and more piles are stacked for the next ones.'],
-    ['March', '29 March 2026', 'The first block’s lower-level slab is poured and its outer walls are going up. The rest of the site is levelled.'],
-    ['April', '28 April 2026', 'Walls and columns are rising on the first block while the next area is prepared for foundations.'],
-    ['May', 'May 2026', 'The first block’s lower floor is taking shape. A long trench is dug for the second block and its first pile caps are cast.'],
-    ['June', '29 June 2026', 'Pile caps and ground beams are cast along the second block. Starter bars for the columns are in place on the first block.'],
-    ['July', '31 July 2026', 'Retaining walls are complete around the first block, with columns rising and steel laid across its lower floor.'],
-    ['August', '31 August 2026', 'The first slab is poured on the second block, with a concrete pump on site. New pile caps are started for the next block.'],
-    ['September', '30 September 2026', 'A large slab is finished on the second block, and formwork for the floor above is set on part of the first block.'],
-    ['October', '2 November 2026', 'Floor formwork is going up over the first block and walls are starting on the second. Excavation begins for the third block.'],
-    ['November', '30 November 2026', 'Ground-floor columns and walls are rising across the first two blocks, while the third block’s foundations are dug.'],
-    ['December', 'December 2026', 'Columns now stand across the middle block and floor formwork covers much of the far block. At the road end, the third block’s foundations are going in behind sheet piling, with excavators and a concrete truck on site.']
+    ['January', '29 January 2026', 'Site cleared and fenced. Foundation work begins.'],
+    ['February', '2 March 2026', 'First block: foundations under way.'],
+    ['March', '29 March 2026', 'First block: foundations complete, base poured.'],
+    ['April', '28 April 2026', 'First block: structure starts to rise.'],
+    ['May', 'May 2026', 'Second block: foundations begin.'],
+    ['June', '29 June 2026', 'Second block: foundations under way.'],
+    ['July', '31 July 2026', 'First block: lower level complete.'],
+    ['August', '31 August 2026', 'Second block: base poured.'],
+    ['September', '30 September 2026', 'Second block: base complete.'],
+    ['October', '2 November 2026', 'First block: next floor under way. Third block: digging begins.'],
+    ['November', '30 November 2026', 'First and second blocks: ground-floor structure rising.'],
+    ['December', 'December 2026', 'Second block: ground-floor structure in place. Third block: foundations under way.']
   ];
   // Russian: the same months, in the same order (month name, date the photos were taken, note)
   const BUILD_RU = [
-    ['Январь', '29 января 2026', 'Участок расчищен и огорожен, сборные сваи сложены и готовы к забивке. В дальнем конце начались работы по фундаменту.'],
-    ['Февраль', '2 марта 2026', 'На первом корпусе формируются фундаменты и подпорные стены, для следующих корпусов складируются новые сваи.'],
-    ['Март', '29 марта 2026', 'Плита нижнего уровня первого корпуса залита, возводятся наружные стены. Остальная часть участка выровнена.'],
-    ['Апрель', '28 апреля 2026', 'На первом корпусе растут стены и колонны, следующий участок готовят под фундаменты.'],
-    ['Май', 'май 2026', 'Нижний этаж первого корпуса обретает форму. Для второго корпуса вырыта длинная траншея и залиты первые ростверки.'],
-    ['Июнь', '29 июня 2026', 'Вдоль второго корпуса залиты ростверки и фундаментные балки. На первом корпусе установлены выпуски арматуры под колонны.'],
-    ['Июль', '31 июля 2026', 'Подпорные стены вокруг первого корпуса завершены, растут колонны, на нижнем этаже уложена арматура.'],
-    ['Август', '31 августа 2026', 'На втором корпусе залита первая плита, на площадке работает бетононасос. Начаты ростверки следующего корпуса.'],
-    ['Сентябрь', '30 сентября 2026', 'На втором корпусе завершена большая плита, на части первого корпуса установлена опалубка следующего перекрытия.'],
-    ['Октябрь', '2 ноября 2026', 'Над первым корпусом монтируется опалубка перекрытия, на втором начинают возводить стены. Начата выемка грунта под третий корпус.'],
-    ['Ноябрь', '30 ноября 2026', 'Колонны и стены первого этажа растут на первых двух корпусах, под третий корпус роют котлован.'],
-    ['Декабрь', 'декабрь 2026', 'Колонны стоят по всему среднему корпусу, опалубка перекрытий покрывает большую часть дальнего корпуса. У дороги за шпунтовым ограждением идут работы по фундаменту третьего корпуса, на площадке экскаваторы и бетоновоз.']
+    ['Январь', '29 января 2026', 'Участок расчищен и огорожен. Начаты работы по фундаменту.'],
+    ['Февраль', '2 марта 2026', 'Первый корпус: идёт фундамент.'],
+    ['Март', '29 марта 2026', 'Первый корпус: фундамент готов, залито основание.'],
+    ['Апрель', '28 апреля 2026', 'Первый корпус: начинает расти каркас.'],
+    ['Май', 'май 2026', 'Второй корпус: начат фундамент.'],
+    ['Июнь', '29 июня 2026', 'Второй корпус: идёт фундамент.'],
+    ['Июль', '31 июля 2026', 'Первый корпус: нижний уровень готов.'],
+    ['Август', '31 августа 2026', 'Второй корпус: залито основание.'],
+    ['Сентябрь', '30 сентября 2026', 'Второй корпус: основание готово.'],
+    ['Октябрь', '2 ноября 2026', 'Первый корпус: идёт следующий этаж. Третий корпус: начаты земляные работы.'],
+    ['Ноябрь', '30 ноября 2026', 'Первый и второй корпуса: растёт каркас первого этажа.'],
+    ['Декабрь', 'декабрь 2026', 'Второй корпус: каркас первого этажа готов. Третий корпус: идёт фундамент.']
   ];
   const BUILD = tx(BUILD_EN, BUILD_RU);
   const buildEl = $('[data-build]');
@@ -786,10 +786,10 @@
       stepBtns.forEach((b, i) => { b.setAttribute('aria-selected', String(i === bStep)); b.tabIndex = i === bStep ? 0 : -1; });
       buildEl.classList.toggle('is-next', !!st.next);
       bImg.hidden = !!st.next; waitEl.hidden = !st.next; bThumbs.hidden = !!st.next;
-      $('[data-build-taken]', buildEl).hidden = !!st.next;
       if (st.next) {
         const name = MONTHS[nk];
         $('[data-build-visit]', buildEl).textContent = tx(`${name} photos after the end-of-month site visit`, `Фото за ${name.toLowerCase()} — после выезда на объект в конце месяца`);
+        $('[data-build-kicker]', buildEl).hidden = false;
         $('[data-build-kicker]', buildEl).textContent = st.date;
         $('[data-build-title]', buildEl).textContent = tx('Coming soon', 'Скоро');
         $('[data-build-note]', buildEl).textContent = tx(`The ${name} update is coming soon. New aerial photos go up a few days after the end-of-month site visit. Leave your details and we will send them to you.`,
@@ -798,13 +798,14 @@
         return;
       }
       ctaEl.textContent = ctaText;
-      const [name, taken, note] = BUILD[bAt], list = photos(bAt);
+      const [name, , note] = BUILD[bAt], list = photos(bAt);
       bImg.src = list[bShot]; bImg.alt = tx(`Aerial view of the Wallaya Residence site, ${name} 2026${bShot ? `, photo ${bShot + 1}` : ''}`, `Аэрофото стройплощадки Wallaya Residence, ${name.toLowerCase()} 2026${bShot ? `, фото ${bShot + 1}` : ''}`);
       $('[data-build-badge]', buildEl).textContent = `${bAt === LAST ? tx('Latest update', 'Последнее обновление') : `${name} 2026`} · ${bShot + 1} / ${list.length}`;
-      $('[data-build-kicker]', buildEl).textContent = bAt === LAST ? tx('Latest update', 'Последнее обновление') : tx(`Month ${bAt + 1} of construction`, `${bAt + 1}-й месяц строительства`);
+      // Only the latest month gets a kicker line
+      $('[data-build-kicker]', buildEl).hidden = bAt !== LAST;
+      $('[data-build-kicker]', buildEl).textContent = bAt === LAST ? tx('Latest update', 'Последнее обновление') : '';
       $('[data-build-title]', buildEl).textContent = `${name} 2026`;
       $('[data-build-note]', buildEl).textContent = note;
-      $('[data-build-taken]', buildEl).textContent = tx(`Photo taken ${taken}`, `Дата съёмки: ${taken}`);
       bThumbs.innerHTML = list.map((src, i) => `<button type="button" data-build-shot="${i}" aria-label="${tx(`Photo ${i + 1} of ${list.length}`, `Фото ${i + 1} из ${list.length}`)}" aria-pressed="${i === bShot}"><img loading="lazy" src="${src}" alt=""></button>`).join('');
     };
     bThumbs.addEventListener('click', e => { const b = e.target.closest('[data-build-shot]'); if (b) { bShot = +b.dataset.buildShot; bShow(); } });
