@@ -104,7 +104,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261214n">
+  <link rel="stylesheet" href="styles.css?v=20261214o">
 </head>
 <body>
   <a class="skip" href="#main">Перейти к содержанию</a>
@@ -237,35 +237,45 @@
       </div>
     </section>
 
-    <!-- Full-bleed image -->
-    <section class="bleed" aria-label="Вид сверху">
+    <!-- Property summary: aerial image with summary card (design C) -->
+    <section class="bleed summary" id="concept" aria-labelledby="summary-title">
       <div class="bleed__media" data-parallax><img loading="lazy" src="assets/img/exterior-7.jpg" alt="Вид сверху на бассейн и сады между корпусами"></div>
-    </section>
-
-    <!-- Concept -->
-    <section class="concept wrap" id="concept">
-      <p class="label reveal">Концепция проекта</p>
-      <h2 class="h-xl duo reveal">Современная роскошь, <span>переосмысленная через гармонию</span></h2>
-      <div class="concept__grid">
-        <blockquote class="quote reveal">
-          <svg class="quote__mark" viewBox="0 0 30 20" aria-hidden="true"><path d="M0 20V11C0 4.5 3.5.8 9 0l1 2.3C6.7 3.3 5 5.6 5 9h5v11zm16 0V11c0-6.5 3.5-10.2 9-11l1 2.3C22.7 3.3 21 5.6 21 9h5v11z" fill="currentColor"/></svg>
-          <div class="quote__body">
-            <div>
-              <p>Каждая линия, материал и пространство созданы ради спокойствия, ясности и связи. Это дом для тех, кто ценит элегантность простоты и более неспешную, осмысленную жизнь.</p>
-              <footer><b>Wallaya Villas Development</b><span>Девелопер с 2009 года</span></footer>
-            </div>
-            <img class="quote__symbol" src="assets/brand/symbol.png" alt="">
-          </div>
+      <div class="summary__intro">
+        <p class="label">Концепция проекта</p>
+        <h2 class="summary__head">Современная роскошь, <span>переосмысленная через гармонию</span></h2>
+        <blockquote class="summary__quote">
+          <p>Каждая линия, материал и пространство созданы ради спокойствия, ясности и связи. Это дом для тех, кто ценит элегантность простоты и более неспешную, осмысленную жизнь.</p>
+          <footer><b>Wallaya Villas Development</b><span>Девелопер с 2009 года</span></footer>
         </blockquote>
-        <dl class="stats">
-          <div class="reveal"><dd>3</dd><dt>Корпуса</dt></div>
-          <div class="reveal"><dd>7</dd><dt>Этажей</dt></div>
-          <div class="reveal"><dd>285</dd><dt>Резиденции</dt></div>
-          <div class="reveal"><dd>6&nbsp;101</dd><dt>м² земли</dt></div>
-          <div class="reveal"><dd>71</dd><dt>Парковочных мест</dt></div>
-          <div class="reveal more"><span class="label">Подробнее</span><a class="link-l" href="#residences">Резиденции и планировки</a></div>
-        </dl>
+        <ul class="summary__chips">
+          <li>5 мин — пляж Най Харн</li>
+          <li>10 мин — мыс Промтеп</li>
+          <li>15 мин — пляж Ката</li>
+        </ul>
       </div>
+      <aside class="summary__card">
+        <div>
+          <p class="label">Кратко о проекте</p>
+          <h3 class="summary__title" id="summary-title">Wallaya Residence Nai Harn</h3>
+        </div>
+        <dl class="summary__stats">
+          <div><dt>Резиденций</dt><dd>285</dd></div>
+          <div><dt>м² земли</dt><dd>6&nbsp;101</dd></div>
+          <div><dt>Корпуса</dt><dd>3</dd></div>
+          <div><dt>Этажей</dt><dd>7</dd></div>
+        </dl>
+        <dl class="summary__types">
+          <div><dt>Студия</dt><dd>≈ 36 м²</dd></div>
+          <div><dt>1 спальня</dt><dd>≈ 54 м²</dd></div>
+          <div><dt>2 спальни</dt><dd>≈ 90 м²</dd></div>
+          <div><dt>3 спальни</dt><dd>≈ 94 м²</dd></div>
+        </dl>
+        <p class="summary__note">Лизхолд или фрихолд в рамках 49% квоты для иностранцев. Оплата в пять этапов по ходу строительства.</p>
+        <div class="summary__actions">
+          <a class="summary__btn" href="#residences">Резиденции</a>
+          <a class="summary__btn summary__btn--ghost" href="#showunit">Демо-квартира</a>
+        </div>
+      </aside>
     </section>
 
     <!-- Payment plan (cards, from design3) -->

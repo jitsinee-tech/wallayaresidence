@@ -103,7 +103,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261214n">
+  <link rel="stylesheet" href="styles.css?v=20261214o">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -236,35 +236,45 @@
       </div>
     </section>
 
-    <!-- Full-bleed image -->
-    <section class="bleed" aria-label="Aerial view">
+    <!-- Property summary: aerial image with summary card (design C) -->
+    <section class="bleed summary" id="concept" aria-labelledby="summary-title">
       <div class="bleed__media" data-parallax><img loading="lazy" src="assets/img/exterior-7.jpg" alt="Aerial view of the pool and gardens between the buildings"></div>
-    </section>
-
-    <!-- Concept -->
-    <section class="concept wrap" id="concept">
-      <p class="label reveal">Conceptual design</p>
-      <h2 class="h-xl duo reveal">Modern luxury, reimagined <span>through harmony</span></h2>
-      <div class="concept__grid">
-        <blockquote class="quote reveal">
-          <svg class="quote__mark" viewBox="0 0 30 20" aria-hidden="true"><path d="M0 20V11C0 4.5 3.5.8 9 0l1 2.3C6.7 3.3 5 5.6 5 9h5v11zm16 0V11c0-6.5 3.5-10.2 9-11l1 2.3C22.7 3.3 21 5.6 21 9h5v11z" fill="currentColor"/></svg>
-          <div class="quote__body">
-            <div>
-              <p>Every line, material and space is designed for calm, clarity and connection. It is a home for those who value the elegance of less and a slower, more meaningful life.</p>
-              <footer><b>Wallaya Villas Development</b><span>Developer, since 2009</span></footer>
-            </div>
-            <img class="quote__symbol" src="assets/brand/symbol.png" alt="">
-          </div>
+      <div class="summary__intro">
+        <p class="label">Conceptual design</p>
+        <h2 class="summary__head">Modern luxury, reimagined <span>through harmony</span></h2>
+        <blockquote class="summary__quote">
+          <p>Every line, material and space is designed for calm, clarity and connection. It is a home for those who value the elegance of less and a slower, more meaningful life.</p>
+          <footer><b>Wallaya Villas Development</b><span>Developer, since 2009</span></footer>
         </blockquote>
-        <dl class="stats">
-          <div class="reveal"><dd>3</dd><dt>Buildings</dt></div>
-          <div class="reveal"><dd>7</dd><dt>Storeys</dt></div>
-          <div class="reveal"><dd>285</dd><dt>Residences</dt></div>
-          <div class="reveal"><dd>6,101</dd><dt>m² of land</dt></div>
-          <div class="reveal"><dd>71</dd><dt>Parking spaces</dt></div>
-          <div class="reveal more"><span class="label">Take a closer look</span><a class="link-l" href="#residences">Residences and plans</a></div>
-        </dl>
+        <ul class="summary__chips">
+          <li>5 min Nai Harn Beach</li>
+          <li>10 min Promthep Cape</li>
+          <li>15 min Kata Beach</li>
+        </ul>
       </div>
+      <aside class="summary__card">
+        <div>
+          <p class="label">Property summary</p>
+          <h3 class="summary__title" id="summary-title">Wallaya Residence Nai Harn</h3>
+        </div>
+        <dl class="summary__stats">
+          <div><dt>Residences</dt><dd>285</dd></div>
+          <div><dt>m² of land</dt><dd>6,101</dd></div>
+          <div><dt>Buildings</dt><dd>3</dd></div>
+          <div><dt>Storeys</dt><dd>7</dd></div>
+        </dl>
+        <dl class="summary__types">
+          <div><dt>Studio</dt><dd>≈ 36 m²</dd></div>
+          <div><dt>1 Bedroom</dt><dd>≈ 54 m²</dd></div>
+          <div><dt>2 Bedrooms</dt><dd>≈ 90 m²</dd></div>
+          <div><dt>3 Bedrooms</dt><dd>≈ 94 m²</dd></div>
+        </dl>
+        <p class="summary__note">Leasehold, or freehold within the 49% foreign ownership quota. Pay in five steps as the build progresses.</p>
+        <div class="summary__actions">
+          <a class="summary__btn" href="#residences">Residences</a>
+          <a class="summary__btn summary__btn--ghost" href="#showunit">Visit show unit</a>
+        </div>
+      </aside>
     </section>
 
     <!-- Payment plan (cards, from design3) -->
