@@ -1105,3 +1105,37 @@ body { font-variant-numeric: lining-nums; }
 .header__lang { margin-left: auto; font-size: var(--fs-label); font-weight: 500; letter-spacing: .08em; }
 .header__lang + .pill--menu { margin-left: 8px; }
 @media (max-width: 520px) { .header__lang { display: none; } .header__lang + .pill--menu { margin-left: auto; } }
+
+/* Sales consultants: contact cards on the page background */
+.consultants { padding-block: var(--sec); }
+.consultants__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 40px; }
+.consultants__head .h-l { margin-top: 16px; }
+.consultants__lead { max-width: 42ch; color: var(--muted); font-size: var(--fs-body); }
+.consultants__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .consultants__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .consultants__grid { grid-template-columns: 1fr; } }
+.consult { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 20px 20px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.consult__photo { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #efe4d6; }
+.consult__photo span { font-size: var(--fs-label); font-weight: 500; letter-spacing: .06em; color: var(--accent); }
+.consult__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.5); transform-origin: 50% 12%; }
+.consult__name { font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.2; color: var(--ink); }
+.consult__langs { margin-top: -8px; font-size: 13px; color: var(--soft); }
+.consult__tel { font-size: var(--fs-body); letter-spacing: .02em; color: var(--ink); }
+.consult__tel:hover { color: var(--soft); }
+.consult__cta { display: flex; gap: 8px; width: 100%; margin-top: auto; }
+.consult__wa { flex: 1 1 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--r-sm); background: var(--accent); color: #fff; font-size: var(--fs-label); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; transition: background .3s; }
+.consult__wa:hover { background: var(--navy); }
+.consult__call { flex-shrink: 0; width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid #c9d3e6; color: var(--accent); transition: background .3s; }
+.consult__call:hover { background: #eef2f8; }
+.consultants svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.consult--mail { padding: 0; background: transparent; border-style: dashed; border-color: #b4c1db; }
+.consult--mail a { flex-grow: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px 20px; color: var(--ink); }
+.consult--mail svg { color: var(--soft); }
+.consult--mail b { font-family: var(--display); font-weight: 400; font-size: 20px; }
+.consult--mail span { font-size: var(--fs-small); color: var(--muted); }
+.consult--mail a:hover b { color: var(--soft); }
+.consultants__office { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--muted); }
+.consultants__office .label { color: var(--ink); }
+.consultants__office a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.consultants__office a:hover { color: var(--accent); }
+.consultants__office svg { width: 16px; height: 16px; }
