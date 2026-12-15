@@ -778,34 +778,58 @@
 
   <!-- Footer / contact -->
   <footer class="footer" id="contact">
-    <div class="footer__top wrap">
-      <div>
-        <h2 class="h-m">Отдел продаж</h2>
-        <div class="person">
-          <div>
-            <b>Отдел продаж Wallaya</b>
-            <span class="label">Офис продаж в Най Харне</span>
-            <a href="https://wa.me/66846907688" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="mailto:wallayaresidence@gmail.com">wallayaresidence@gmail.com</a>
-          </div>
-          <img src="assets/brand/symbol.png" alt="">
-        </div>
-        <p class="muted">Wallaya Villas Development<br>Най Харн, Пхукет, Таиланд</p>
+    <div class="fc wrap">
+      <div class="fc__info">
+        <span class="label">Отдел продаж</span>
+        <h2 class="h-l fc__title">Напишите нам или получите <span>прайс-лист</span></h2>
+        <p class="muted">Отдел продаж Wallaya, офис продаж в Най Харне. Запишитесь на просмотр демо-квартиры и найдите свою резиденцию.</p>
+        <dl class="fc__list">
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/66846907688" target="_blank" rel="noopener">+66 84 690 7688</a></dd></div>
+          <div><dt>Эл. почта</dt><dd><a href="mailto:wallayaresidence@gmail.com">wallayaresidence@gmail.com</a></dd></div>
+          <div><dt>Демо-квартира</dt><dd><a href="#visit">Записаться на просмотр</a></dd></div>
+        </dl>
+        <p class="muted">Wallaya Villas Development · Най Харн, Пхукет, Таиланд</p>
       </div>
-      <form class="form" data-form>
-        <h2 class="h-m">Связаться с нами</h2>
-        <label><span>Имя</span><input name="name" autocomplete="name" required></label>
-        <label><span>Телефон</span><input name="phone" type="tel" autocomplete="tel"></label>
-        <label><span>Эл. почта</span><input name="email" type="email" autocomplete="email" required></label>
-        <label><span>Сообщение</span><textarea name="message" rows="3">Здравствуйте! Меня интересует резиденция в Wallaya Residence Nai Harn. Пришлите, пожалуйста, подробную информацию.</textarea></label>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-        <button class="btn" type="submit">Отправить сообщение</button>
-        <p class="muted small" data-form-status aria-live="polite">Ваше сообщение придёт команде Wallaya по электронной почте.</p>
-      </form>
-      <div>
-        <h2 class="h-m">Неспешная жизнь начинается здесь</h2>
-        <p class="muted">Запишитесь на просмотр демо-квартиры и найдите свою резиденцию.</p>
-        <a class="link-l" href="#visit">Записаться на просмотр</a>
+      <div class="fc__card" id="pricelist">
+        <div class="fc__tabs" role="tablist" aria-label="Выберите форму">
+          <button type="button" role="tab" id="fc-tab-contact" aria-controls="fc-contact" aria-selected="false" tabindex="-1" data-fc-tab="contact">Связаться с нами</button>
+          <button type="button" role="tab" id="fc-tab-price" aria-controls="fc-price" aria-selected="true" data-fc-tab="price">Получить прайс-лист</button>
+        </div>
+        <form class="fc__form" id="fc-contact" role="tabpanel" aria-labelledby="fc-tab-contact" data-form hidden>
+          <div class="fc__row">
+            <label><span>Имя</span><input name="name" autocomplete="name" required></label>
+            <label><span>Телефон</span><input name="phone" type="tel" autocomplete="tel"></label>
+          </div>
+          <label><span>Эл. почта</span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span>Сообщение</span><textarea name="message" rows="2">Здравствуйте! Меня интересует резиденция в Wallaya Residence Nai Harn. Пришлите, пожалуйста, подробную информацию.</textarea></label>
+          <div class="cmodal__actions">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+            <button class="btn" type="submit">Отправить сообщение</button>
+            <p class="muted small" data-form-status aria-live="polite">Ваше сообщение придёт команде Wallaya по электронной почте.</p>
+          </div>
+        </form>
+        <form class="fc__form" id="fc-price" role="tabpanel" aria-labelledby="fc-tab-price" data-pricelist-form>
+          <div class="fc__row">
+            <label><span>Имя</span><input name="name" autocomplete="name" required></label>
+            <label><span>Эл. почта</span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span>Телефон или WhatsApp</span><input name="phone" type="tel" autocomplete="tel"></label>
+            <label><span>Страна</span><input name="country" autocomplete="country-name"></label>
+          </div>
+          <fieldset class="cmodal__types">
+            <legend>Интересует</legend>
+            <label><input type="radio" name="type" value="Studio"><span>Студия</span></label>
+            <label><input type="radio" name="type" value="1 Bedroom"><span>1 спальня</span></label>
+            <label><input type="radio" name="type" value="2 Bedrooms"><span>2 спальни</span></label>
+            <label><input type="radio" name="type" value="3 Bedrooms"><span>3 спальни</span></label>
+            <label><input type="radio" name="type" value="Not sure yet" checked><span>Пока не знаю</span></label>
+          </fieldset>
+          <label class="cmodal__visit"><input type="checkbox" name="foreign"><span>Я покупаю как иностранец</span></label>
+          <div class="cmodal__actions">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+            <button class="btn" type="submit">Получить прайс-лист</button>
+            <p class="muted small" data-form-status aria-live="polite">Ваш запрос придёт команде Wallaya по электронной почте.</p>
+          </div>
+        </form>
       </div>
     </div>
     <div class="footer__bottom wrap">

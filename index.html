@@ -551,6 +551,7 @@
       </div>
     </section>
 
+
     <!-- Show unit horizontal gallery -->
     <section class="showunit wrap" id="showunit">
       <div class="showunit__head">
@@ -777,34 +778,58 @@
 
   <!-- Footer / contact -->
   <footer class="footer" id="contact">
-    <div class="footer__top wrap">
-      <div>
-        <h2 class="h-m">Sales information</h2>
-        <div class="person">
-          <div>
-            <b>Wallaya sales team</b>
-            <span class="label">Nai Harn sales gallery</span>
-            <a href="https://wa.me/66846907688" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="mailto:wallayaresidence@gmail.com">wallayaresidence@gmail.com</a>
-          </div>
-          <img src="assets/brand/symbol.png" alt="">
-        </div>
-        <p class="muted">Wallaya Villas Development<br>Nai Harn, Phuket, Thailand</p>
+    <div class="fc wrap">
+      <div class="fc__info">
+        <span class="label">Sales information</span>
+        <h2 class="h-l fc__title">Talk to us, or get <span>the price list</span></h2>
+        <p class="muted">Wallaya sales team, Nai Harn sales gallery. Book a show-unit visit and find the residence that suits you.</p>
+        <dl class="fc__list">
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/66846907688" target="_blank" rel="noopener">+66 84 690 7688</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:wallayaresidence@gmail.com">wallayaresidence@gmail.com</a></dd></div>
+          <div><dt>Show unit</dt><dd><a href="#visit">Book a visit</a></dd></div>
+        </dl>
+        <p class="muted">Wallaya Villas Development · Nai Harn, Phuket, Thailand</p>
       </div>
-      <form class="form" data-form>
-        <h2 class="h-m">Contact us</h2>
-        <label><span>Name</span><input name="name" autocomplete="name" required></label>
-        <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel"></label>
-        <label><span>Email address</span><input name="email" type="email" autocomplete="email" required></label>
-        <label><span>Message</span><textarea name="message" rows="3">Hello! I’m interested in a residence at Wallaya Residence Nai Harn and would appreciate more information.</textarea></label>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-        <button class="btn" type="submit">Send message</button>
-        <p class="muted small" data-form-status aria-live="polite">Your message goes to the Wallaya team by email.</p>
-      </form>
-      <div>
-        <h2 class="h-m">Slow living begins here</h2>
-        <p class="muted">Book a show-unit visit and find the residence that suits you.</p>
-        <a class="link-l" href="#visit">Book a visit</a>
+      <div class="fc__card" id="pricelist">
+        <div class="fc__tabs" role="tablist" aria-label="Choose a form">
+          <button type="button" role="tab" id="fc-tab-contact" aria-controls="fc-contact" aria-selected="false" tabindex="-1" data-fc-tab="contact">Contact us</button>
+          <button type="button" role="tab" id="fc-tab-price" aria-controls="fc-price" aria-selected="true" data-fc-tab="price">Request price list</button>
+        </div>
+        <form class="fc__form" id="fc-contact" role="tabpanel" aria-labelledby="fc-tab-contact" data-form hidden>
+          <div class="fc__row">
+            <label><span>Name</span><input name="name" autocomplete="name" required></label>
+            <label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel"></label>
+          </div>
+          <label><span>Email address</span><input name="email" type="email" autocomplete="email" required></label>
+          <label><span>Message</span><textarea name="message" rows="2">Hello! I’m interested in a residence at Wallaya Residence Nai Harn and would appreciate more information.</textarea></label>
+          <div class="cmodal__actions">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+            <button class="btn" type="submit">Send message</button>
+            <p class="muted small" data-form-status aria-live="polite">Your message goes to the Wallaya team by email.</p>
+          </div>
+        </form>
+        <form class="fc__form" id="fc-price" role="tabpanel" aria-labelledby="fc-tab-price" data-pricelist-form>
+          <div class="fc__row">
+            <label><span>Name</span><input name="name" autocomplete="name" required></label>
+            <label><span>Email address</span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span>Phone or WhatsApp</span><input name="phone" type="tel" autocomplete="tel"></label>
+            <label><span>Country</span><input name="country" autocomplete="country-name"></label>
+          </div>
+          <fieldset class="cmodal__types">
+            <legend>Interested in</legend>
+            <label><input type="radio" name="type" value="Studio"><span>Studio</span></label>
+            <label><input type="radio" name="type" value="1 Bedroom"><span>1 Bedroom</span></label>
+            <label><input type="radio" name="type" value="2 Bedrooms"><span>2 Bedrooms</span></label>
+            <label><input type="radio" name="type" value="3 Bedrooms"><span>3 Bedrooms</span></label>
+            <label><input type="radio" name="type" value="Not sure yet" checked><span>Not sure yet</span></label>
+          </fieldset>
+          <label class="cmodal__visit"><input type="checkbox" name="foreign"><span>I’m buying as a foreign buyer</span></label>
+          <div class="cmodal__actions">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+            <button class="btn" type="submit">Send me the price list</button>
+            <p class="muted small" data-form-status aria-live="polite">Your request goes to the Wallaya team by email.</p>
+          </div>
+        </form>
       </div>
     </div>
     <div class="footer__bottom wrap">

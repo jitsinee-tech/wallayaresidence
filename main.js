@@ -680,6 +680,37 @@
     });
   });
 
+  /* Footer card: Contact us | Request price list tabs (links to #pricelist open the price list tab) */
+  const fcTabs = $$('[data-fc-tab]');
+  const fcShow = (name, focus) => fcTabs.forEach(t => {
+    const on = t.dataset.fcTab === name;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    if (on && focus) t.focus();
+  });
+  fcTabs.forEach((t, i) => {
+    t.addEventListener('click', () => fcShow(t.dataset.fcTab));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = fcTabs[(i + (e.key === 'ArrowRight' ? 1 : fcTabs.length - 1)) % fcTabs.length];
+      fcShow(n.dataset.fcTab, true);
+    });
+  });
+  $$('a[href="#pricelist"]').forEach(a => a.addEventListener('click', () => fcShow('price')));
+
+  /* Request price list (lead form) */
+  const plForm = $('[data-pricelist-form]');
+  if (plForm) plForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(plForm);
+    sendForm(plForm, `Price list request from ${d.get('name')}`, {
+      Name: d.get('name'), Country: d.get('country') || '-', Phone: d.get('phone') || '-',
+      'Interested in': d.get('type'), 'Foreign buyer': d.get('foreign') ? 'Yes' : 'No',
+      email: d.get('email'), // FormSubmit uses this as the reply-to address
+      Form: 'Request price list'
+    });
+  });
+
   /* Contact pop-up: opened by the "Contact us" buttons; sends the details by email */
   const cModal = $('#contact-modal'), cForm = $('[data-contact-form]', cModal);
   let cLast = null;
