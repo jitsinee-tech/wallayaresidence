@@ -1213,3 +1213,42 @@ body { font-variant-numeric: lining-nums; }
   .faq { grid-template-columns: 1fr; }
   .faq__head { position: static; }
 }
+
+/* Foreign buyer guide: blue section, ownership strip + step timeline + cream checklist card */
+.guide { --muted: #c9d2e3; --line: rgba(255, 255, 255, .2); display: flex; flex-wrap: wrap; gap: clamp(40px, 5vw, 64px); align-items: flex-start; margin-top: var(--sec); padding-block: var(--sec); background: var(--dark); color: #fff; }
+.guide .label { color: var(--cream); }
+.guide .h-l { color: #fff; }
+.guide .duo span { color: var(--cream); }
+.guide__main { flex: 999 1 560px; min-width: 0; }
+.guide__main .h-l { margin: 16px 0; }
+.guide__lead { max-width: 52ch; color: var(--muted); margin-bottom: 32px; }
+.guide__own { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+.guide__own > div { padding: 24px; border: 1px solid var(--line); border-radius: var(--r); background: rgba(255, 255, 255, .06); }
+.guide__own h3, .guide__steps h3 { font-family: var(--display); font-weight: 400; font-size: clamp(19px, 1.6vw, 22px); color: #fff; margin: 0 0 6px; }
+.guide__own p, .guide__steps p { margin: 0; color: var(--muted); }
+.guide__steps { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.guide__steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 20px 24px; padding: 26px 0; border-top: 1px solid var(--line); }
+.guide__steps p { max-width: 56ch; }
+.guide__steps a { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+.guide__steps a:hover { color: #fff; }
+.guide__num { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--cream); display: grid; place-items: center; font-family: var(--display); color: var(--cream); }
+.guide__pct { font-family: var(--display); font-weight: 300; font-size: clamp(22px, 2vw, 28px); color: var(--cream); white-space: nowrap; }
+.guide__note { margin-top: 20px; font-size: 14px; color: var(--muted); }
+.guide__card { --muted: #46526b; flex: 1 1 320px; position: sticky; top: 110px; display: grid; gap: 28px; padding: clamp(28px, 3vw, 40px); border-radius: var(--r); background: var(--bg); color: var(--ink); }
+.guide__card .label { color: var(--muted); }
+.guide__check { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
+.guide__check li { display: flex; gap: 12px; align-items: flex-start; }
+.guide__check svg { flex: none; width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.guide__cost { border-top: 1px solid #e4d6c5; padding-top: 24px; }
+.guide__cost p:last-child { margin: 12px 0 0; color: var(--muted); }
+.guide__btn { display: block; text-align: center; padding: 16px 24px; min-height: 52px; border-radius: 999px; background: var(--dark); color: #fff; font-weight: 500; }
+.guide__btn:hover { background: var(--ink); color: #fff; }
+.guide__link { justify-self: center; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) {
+  .guide__card { position: static; }
+}
+@media (max-width: 560px) {
+  .guide__own { grid-template-columns: 1fr; }
+  .guide__steps li { grid-template-columns: 44px minmax(0, 1fr); }
+  .guide__pct { grid-column: 2; }
+}
