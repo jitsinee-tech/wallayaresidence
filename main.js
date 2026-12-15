@@ -336,16 +336,16 @@
       intro: 'Угловая резиденция с тремя спальнями, двумя ванными и большим балконом.',
       rooms: [['Гостиная + кухня', '33,13 м²'], ['Главная спальня', '13,02 м²'], ['Спальни', '12,60 + 10,50 м²'], ['Ванные', '5,58 + 5,60 м²'], ['Балкон', '12,71 м²']] });
   }
-  // Sales status from the Wallaya price list (WRNH-Pricelist-01.12.26); every other residence is available.
+  // Sales status from the Wallaya price list (WRNH-Pricelist-05.12.26); every other residence is available.
   // TODO: update with each new price list (also the "Updated" date in index.html and ru.html).
-  const STATUS_DATE = '2026-12-01';
+  const STATUS_DATE = '2026-12-05';
   const STATUS_UPDATED = new Date(STATUS_DATE + 'T12:00').toLocaleDateString(tx('en-GB', 'ru-RU'), { day: 'numeric', month: 'long', year: 'numeric' });
-  const RESERVED = 'A312 B115 B201 B214 B520 B605 B618 C205 C506'.split(' ');
-  const SOLD = ('A204 A302 A303 A304 A306 A309 A402 A403 A406 A409 A410 A502 A503 A606 A607 A609 A610 A706 A707 A708 A709 '
-    + 'B102 B104 B105 B108 B109 B110 B111 B112 B113 B114 B116 B117 B118 B119 B121 B203 B205 B208 B210 B211 B212 B213 B216 B219 B221 '
-    + 'B301 B302 B303 B304 B305 B306 B308 B310 B311 B312 B314 B316 B318 B319 B320 B321 B401 B403 B404 B405 B408 B410 B411 B412 B414 B416 B418 B419 '
-    + 'B420 B421 B501 B502 B503 B504 B505 B506 B508 B510 B512 B514 B516 B521 B619 B707 '
-    + 'C101 C102 C103 C104 C105 C106 C107 C110 C201 C203 C204 C206 C207 C208 C303 C305 C306 C307 C308 C310 C403 C405 C406 C407 C408 C410 C505 C507 C510 C606 C607 C706').split(' ');
+  const RESERVED = 'A312 B115 B204 B214 B618 C205 C506'.split(' ');
+  const SOLD = ('A204 A302 A303 A304 A306 A309 A402 A403 A406 A409 A410 A502 A503 A606 A607 A609 A610 A706 A707 A708 A709 B102 B104 B105 B108 '
+    + 'B109 B110 B111 B112 B113 B114 B116 B117 B118 B119 B121 B201 B203 B208 B210 B211 B212 B213 B216 B219 B221 B301 B302 B303 B304 '
+    + 'B305 B306 B308 B310 B311 B312 B314 B316 B318 B319 B320 B321 B401 B403 B404 B405 B408 B410 B411 B412 B414 B416 B418 B419 B420 '
+    + 'B421 B501 B502 B503 B504 B505 B506 B508 B510 B512 B514 B516 B520 B521 B619 B707 C101 C102 C103 C104 C105 C106 C107 C110 C201 '
+    + 'C203 C204 C206 C207 C208 C303 C305 C306 C307 C308 C310 C403 C405 C406 C407 C408 C410 C505 C507 C510 C606 C607 C706').split(' ');
   const STATUS = tx({ available: 'Available', reserved: 'Reserved', sold: 'Sold' }, { available: 'Свободно', reserved: 'Бронь', sold: 'Продано' });
   const statusOf = id => SOLD.includes(id) ? 'sold' : RESERVED.includes(id) ? 'reserved' : 'available';
 
@@ -680,6 +680,19 @@
     });
   });
 
+  /* Phone quick-contact bar: shows once the hero is scrolled past, hides while the footer (with its forms) is on screen */
+  const mbar = $('[data-mbar]');
+  if (mbar && 'IntersectionObserver' in window) {
+    let pastHero = false, atFoot = false;
+    const syncBar = () => {
+      const on = pastHero && !atFoot;
+      mbar.classList.toggle('is-on', on);
+      document.body.classList.toggle('has-mbar', on);
+    };
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; syncBar(); }).observe($('.hero'));
+    new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; syncBar(); }).observe($('footer.footer'));
+  }
+
   /* Footer card: Contact us | Request price list tabs (links to #pricelist open the price list tab) */
   const fcTabs = $$('[data-fc-tab]');
   const fcShow = (name, focus) => fcTabs.forEach(t => {
@@ -884,7 +897,7 @@
             ctas: [{ label: 'See amenities', href: '#amenities' }] },
           where: { label: 'Location', hint: '5 min to the beach', q: 'Where is Wallaya Residence?', text: 'On Phuket’s quiet southern tip, between Nai Harn and Rawai, five minutes from both beaches.',
             ctas: [{ label: 'Open map', href: '#location' }] },
-          visit: { label: 'Book a visit', hint: 'Show unit open now', q: 'I’d like to book a visit', text: 'The show unit is open at our Nai Harn sales gallery. Leave your details and the team will confirm a time.',
+          visit: { label: 'Book a visit', hint: 'Open 9:00–18:00', q: 'I’d like to book a visit', text: 'The show unit is at our Nai Harn sales gallery, open 9:00–18:00. Leave your details and the team will confirm a time.',
             ctas: [{ label: 'Book a visit', contact: true }, { label: 'WhatsApp', wa: 'Hello, I’d like to book a visit to the Wallaya Residence show unit.', ghost: true }] }
         },
         fallback: q => ({ text: 'Thank you. The Wallaya team can answer that best. Send your question to them on WhatsApp, ready to go:',
@@ -908,7 +921,7 @@
             ctas: [{ label: 'Смотреть удобства', href: '#amenities' }] },
           where: { label: 'Расположение', hint: '5 минут до пляжа', q: 'Где находится Wallaya Residence?', text: 'На тихом юге Пхукета, между Най Харном и Раваем, в пяти минутах от обоих пляжей.',
             ctas: [{ label: 'Открыть карту', href: '#location' }] },
-          visit: { label: 'Записаться', hint: 'Демо-квартира открыта', q: 'Хочу записаться на просмотр', text: 'Демо-квартира открыта в нашем офисе продаж в Най Харне. Оставьте контакты, и команда подтвердит время.',
+          visit: { label: 'Записаться', hint: 'Открыто 9:00–18:00', q: 'Хочу записаться на просмотр', text: 'Демо-квартира находится в нашем офисе продаж в Най Харне, открыто с 9:00 до 18:00. Оставьте контакты, и команда подтвердит время.',
             ctas: [{ label: 'Записаться', contact: true }, { label: 'WhatsApp', wa: 'Здравствуйте! Хочу записаться на просмотр демо-квартиры Wallaya Residence.', ghost: true }] }
         },
         fallback: q => ({ text: 'Спасибо! На этот вопрос лучше ответит команда Wallaya. Отправьте его в WhatsApp, текст уже готов:',
@@ -932,7 +945,7 @@
             ctas: [{ label: '查看配套', href: '#amenities' }] },
           where: { label: '位置', hint: '距海滩 5 分钟', q: 'Wallaya Residence 在哪里？', text: '位于普吉岛宁静的南端，介于奈汉与拉威之间，距两处海滩均约五分钟车程。',
             ctas: [{ label: '打开地图', href: '#location' }] },
-          visit: { label: '预约参观', hint: '样板房现已开放', q: '我想预约参观', text: '样板房已在奈汉销售中心开放。留下您的联系方式，团队会与您确认时间。',
+          visit: { label: '预约参观', hint: '开放时间 9:00–18:00', q: '我想预约参观', text: '样板房位于奈汉销售中心，开放时间 9:00–18:00。留下您的联系方式，团队会与您确认时间。',
             ctas: [{ label: '预约参观', contact: true }, { label: 'WhatsApp', wa: '您好，我想预约参观 Wallaya Residence 样板房。', ghost: true }] }
         },
         fallback: q => ({ text: '谢谢！这个问题由 Wallaya 团队解答更合适。点击下方按钮，通过 WhatsApp 发送您的问题：',
