@@ -336,13 +336,13 @@
       intro: 'Угловая резиденция с тремя спальнями, двумя ванными и большим балконом.',
       rooms: [['Гостиная + кухня', '33,13 м²'], ['Главная спальня', '13,02 м²'], ['Спальни', '12,60 + 10,50 м²'], ['Ванные', '5,58 + 5,60 м²'], ['Балкон', '12,71 м²']] });
   }
-  // Sales status from the Wallaya price list (WRNH-Pricelist-05.12.26); every other residence is available.
+  // Sales status from the Wallaya price list (WRNH-Pricelist-21.12.26); every other residence is available.
   // TODO: update with each new price list (also the "Updated" date in index.html and ru.html).
-  const STATUS_DATE = '2026-12-05';
+  const STATUS_DATE = '2026-12-21';
   const STATUS_UPDATED = new Date(STATUS_DATE + 'T12:00').toLocaleDateString(tx('en-GB', 'ru-RU'), { day: 'numeric', month: 'long', year: 'numeric' });
-  const RESERVED = 'A312 B115 B204 B214 B618 C205 C506'.split(' ');
+  const RESERVED = 'A312 A506 A509 A608 B214 B618 C205 C506'.split(' ');
   const SOLD = ('A204 A302 A303 A304 A306 A309 A402 A403 A406 A409 A410 A502 A503 A606 A607 A609 A610 A706 A707 A708 A709 B102 B104 B105 B108 '
-    + 'B109 B110 B111 B112 B113 B114 B116 B117 B118 B119 B121 B201 B203 B208 B210 B211 B212 B213 B216 B219 B221 B301 B302 B303 B304 '
+    + 'B109 B110 B111 B112 B113 B114 B116 B117 B118 B119 B121 B201 B203 B204 B208 B210 B211 B212 B213 B216 B219 B221 B301 B302 B303 B304 '
     + 'B305 B306 B308 B310 B311 B312 B314 B316 B318 B319 B320 B321 B401 B403 B404 B405 B408 B410 B411 B412 B414 B416 B418 B419 B420 '
     + 'B421 B501 B502 B503 B504 B505 B506 B508 B510 B512 B514 B516 B520 B521 B619 B707 C101 C102 C103 C104 C105 C106 C107 C110 C201 '
     + 'C203 C204 C206 C207 C208 C303 C305 C306 C307 C308 C310 C403 C405 C406 C407 C408 C410 C505 C507 C510 C606 C607 C706').split(' ');
