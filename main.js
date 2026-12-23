@@ -7,6 +7,13 @@
   const RU = document.documentElement.lang === 'ru';
   const tx = (en, ru) => (RU ? ru : en);
 
+  /* Photos: each .jpg has small AVIF copies beside it (made by tools/make-avif.sh). Browsers without AVIF use the .jpg. */
+  const avifSet = src => (src.includes('masterplan/') ? [800, 1600, 2400] : [800, 1600]).map(w => `${src.replace(/\.jpg$/, '')}-${w}.avif ${w}w`).join(', ');
+  const setImg = (img, src) => { const s = img.previousElementSibling; if (s) s.srcset = avifSet(src); img.src = src; };
+  const picture = (src, sizes) => `<picture><source type="image/avif" srcset="${avifSet(src)}" sizes="${sizes}"><img loading="lazy" src="${src}" alt=""></picture>`;
+  /* If an AVIF copy is missing, fall back to the .jpg */
+  document.addEventListener('error', e => { const s = e.target.previousElementSibling; if (e.target.tagName === 'IMG' && s && s.tagName === 'SOURCE') s.remove(); }, true);
+
   /* Header: switch pill style once past the hero */
   const header = $('#header');
   const hero = $('.hero');
@@ -28,7 +35,6 @@
 
   /* Menu showcase: hovered link swaps the image and line */
   const mLinks = $$('.menu__nav a'), mImg = $('[data-menu-img]'), mBlurb = $('[data-menu-blurb]'), mCount = $('[data-menu-count]');
-  mLinks.forEach(a => { const i = new Image(); i.src = a.dataset.img; });
   let mActive = 0, mTimer;
   const showItem = i => {
     if (i === mActive) return;
@@ -38,7 +44,7 @@
     mImg.classList.add('is-swap'); mBlurb.classList.add('is-swap');
     clearTimeout(mTimer);
     mTimer = setTimeout(() => {
-      mImg.src = mLinks[i].dataset.img; mBlurb.textContent = mLinks[i].dataset.blurb;
+      setImg(mImg, mLinks[i].dataset.img); mBlurb.textContent = mLinks[i].dataset.blurb;
       mImg.classList.remove('is-swap'); mBlurb.classList.remove('is-swap');
     }, 200);
   };
@@ -69,6 +75,9 @@
      Paused by the button, while the controls are hovered or focused, in a hidden tab, and for reduced motion. */
   const heroSlides = $$('[data-hero-slide]'), heroBars = $$('[data-hero-go]'), heroPlay = $('[data-hero-play]');
   const HERO_MS = 6000;
+  /* Slides 2 to 5 load after the page itself is ready */
+  const loadSlides = () => $$('[data-src]', hero).forEach(img => { const s = img.previousElementSibling; s.srcset = s.dataset.srcset; img.src = img.dataset.src; img.removeAttribute('data-src'); });
+  if (document.readyState === 'complete') loadSlides(); else addEventListener('load', loadSlides, { once: true });
   let heroAt = 0, heroT = null, heroPlaying = !reduced, heroHold = false;
   hero.style.setProperty('--hero-ms', HERO_MS + 'ms');
   const heroShow = i => {
@@ -154,7 +163,7 @@
   /* Lightbox */
   const lb = $('#lightbox'), lbImg = $('img', lb), lbCap = $('figcaption', lb);
   let list = [], idx = 0;
-  const show = () => { const it = list[idx]; lbImg.src = it.src; lbImg.alt = it.alt; lbCap.textContent = it.cap; };
+  const show = () => { const it = list[idx]; setImg(lbImg, it.src); lbImg.alt = it.alt; lbCap.textContent = it.cap; };
   const openLb = (items, i) => { list = items; idx = i; show(); lb.hidden = false; document.body.style.overflow = 'hidden'; $('[data-close]', lb).focus(); };
   const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; };
   const step = d => { idx = (idx + d + list.length) % list.length; show(); };
@@ -168,7 +177,7 @@
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'ArrowRight') step(1);
   });
-  const item = (img, cap) => ({ src: img.currentSrc || img.src, alt: img.alt, cap: cap || img.alt });
+  const item = (img, cap) => ({ src: img.src, alt: img.alt, cap: cap || img.alt });
 
   /* Show unit filmstrip: the current photo opens wide, the rest wait as narrow frames to its right.
      Arrows, swipe or a click on a narrow frame move along; a click on the wide one opens the album. */
@@ -246,20 +255,28 @@
     });
   });
 
+  /* Header button: opens the 360° tour tab and scrolls to it */
+  $('[data-tour-open]').addEventListener('click', e => {
+    e.preventDefault();
+    showSuTab('tour');
+    $('.su-tabs').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    $('[data-su-tab="tour"]').focus({ preventScroll: true });
+  });
+
   /* Album pop-up: show units and sales gallery, grouped by the caption text before " · " */
   const album = $('#album'), aImg = $('[data-album-img]', album), aCap = $('[data-album-cap]', album), aCount = $('[data-album-count]', album);
-  const shots = figs.map(f => { const img = $('img', f), [group, room] = $('figcaption', f).textContent.split(' · '); return { src: img.currentSrc || img.src, alt: img.alt, group, room }; });
+  const shots = figs.map(f => { const img = $('img', f), [group, room] = $('figcaption', f).textContent.split(' · '); return { src: img.src, alt: img.alt, group, room }; });
   const albumGroups = [...new Set(shots.map(s => s.group))];
   const pad2 = n => String(n).padStart(2, '0');
   let at = 0, lastFocus = null, albumSwapT;
   $('[data-album-tabs]', album).innerHTML = albumGroups.map(g => `<button type="button" role="tab" data-album-group="${g}">${g} <span>${shots.filter(s => s.group === g).length}</span></button>`).join('');
-  $('[data-album-thumbs]', album).innerHTML = shots.map((s, i) => `<button type="button" data-album-thumb="${i}" aria-label="${s.group}, ${s.room}"><img src="${s.src}" alt=""></button>`).join('');
+  $('[data-album-thumbs]', album).innerHTML = shots.map((s, i) => `<button type="button" data-album-thumb="${i}" aria-label="${s.group}, ${s.room}">${picture(s.src, '112px')}</button>`).join('');
   const albumTabs = $$('[data-album-group]', album), thumbs = $$('[data-album-thumb]', album);
   const render = () => {
     const s = shots[at];
     album.classList.add('is-swap');
     clearTimeout(albumSwapT);
-    albumSwapT = setTimeout(() => { aImg.src = s.src; aImg.alt = s.alt; album.classList.remove('is-swap'); }, 120);
+    albumSwapT = setTimeout(() => { setImg(aImg, s.src); aImg.alt = s.alt; album.classList.remove('is-swap'); }, 120);
     aCap.innerHTML = `<b>${s.group}</b> · ${s.room}`;
     aCount.textContent = `${pad2(at + 1)} / ${pad2(shots.length)}`;
     albumTabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.albumGroup === s.group)));
@@ -408,7 +425,7 @@
       uc('status').dataset.status = st;
       uc('pool').hidden = !(fl === '1' && ((id[0] === 'B' && n >= 7 && n <= 17) || (id[0] === 'C' && n <= 5)));
       uc('plan').closest('figure').hidden = !t.plan;
-      if (t.plan) { uc('plan').src = `assets/plans/2026-11/${t.plan}.jpg`; uc('plan').alt = tx(`${t.name}, ${t.size}: 3D floor plan with room sizes and interior renders`, `${t.name}, ${t.size}: 3D-планировка с площадями комнат и интерьерами`); }
+      if (t.plan) { setImg(uc('plan'), `assets/plans/2026-11/${t.plan}.jpg`); uc('plan').alt = tx(`${t.name}, ${t.size}: 3D floor plan with room sizes and interior renders`, `${t.name}, ${t.size}: 3D-планировка с площадями комнат и интерьерами`); }
       uc('intro').textContent = t.intro;
       uc('rooms').innerHTML = t.rooms.map(([n, a]) => `<li><span>${n}</span><span>${a}</span></li>`).join('');
       uc('ask').textContent = tx(`Ask about ${id}`, `Узнать о ${id}`);
@@ -471,7 +488,7 @@
     const rail = b.parentElement;
     if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: b.offsetLeft - (rail.clientWidth - b.offsetWidth) / 2 });
     floor = b.dataset.floor;
-    planImg.src = `assets/masterplan/floor-${floor}.jpg`;
+    setImg(planImg, `assets/masterplan/floor-${floor}.jpg`);
     planImg.alt = `${tx('Masterplan', 'Генплан')}, ${floorName(b)}`;
     filter = null;
     // Keep the same spot when changing floors (B104 → B204), else the first residence on the floor
@@ -547,7 +564,7 @@
     const setFloor = f => {
       mf = f; zoom = 1; showCard(null);
       floorBtns.forEach((b, i) => b.setAttribute('aria-current', String(FLOORS[i] === f)));
-      mImg.src = `assets/masterplan/floor-${f}.jpg`;
+      setImg(mImg, `assets/masterplan/floor-${f}.jpg`);
       mImg.alt = `${tx('Masterplan', 'Генплан')}, ${flName(f).toLowerCase()}`;
       $('[data-mp-title]', dlg).textContent = flName(f);
       $$('.mp-dot', canvas).forEach(d => d.remove());
@@ -759,7 +776,7 @@
   });
 
   /* Construction update: latest month first, any month from the grid.
-     Photos: assets/img/construction/2026-MM.jpg (overview) and 2026-MM-2.jpg … -5.jpg.
+     Photos: assets/img/construction/2026-MM.jpg (overview) and 2026-MM-2.jpg … -5.jpg. Run tools/make-avif.sh after adding them.
      Notes are written from the aerial photos only: ask the site team to confirm before launch.
      To add a month: add its photos and one line to BUILD_EN and to BUILD_RU below. */
   const BUILD_EN = [
@@ -843,14 +860,14 @@
       }
       ctaEl.textContent = ctaText;
       const [name, , note] = BUILD[bAt], list = photos(bAt);
-      bImg.src = list[bShot]; bImg.alt = tx(`Aerial view of the Wallaya Residence site, ${name} 2026${bShot ? `, photo ${bShot + 1}` : ''}`, `Аэрофото стройплощадки Wallaya Residence, ${name.toLowerCase()} 2026${bShot ? `, фото ${bShot + 1}` : ''}`);
+      setImg(bImg, list[bShot]); bImg.alt = tx(`Aerial view of the Wallaya Residence site, ${name} 2026${bShot ? `, photo ${bShot + 1}` : ''}`, `Аэрофото стройплощадки Wallaya Residence, ${name.toLowerCase()} 2026${bShot ? `, фото ${bShot + 1}` : ''}`);
       $('[data-build-badge]', buildEl).textContent = `${bAt === LAST ? tx('Latest update', 'Последнее обновление') : `${name} 2026`} · ${bShot + 1} / ${list.length}`;
       // Only the latest month gets a kicker line
       $('[data-build-kicker]', buildEl).hidden = bAt !== LAST;
       $('[data-build-kicker]', buildEl).textContent = bAt === LAST ? tx('Latest update', 'Последнее обновление') : '';
       $('[data-build-title]', buildEl).textContent = `${name} 2026`;
       $('[data-build-note]', buildEl).textContent = note;
-      bThumbs.innerHTML = list.map((src, i) => `<button type="button" data-build-shot="${i}" aria-label="${tx(`Photo ${i + 1} of ${list.length}`, `Фото ${i + 1} из ${list.length}`)}" aria-pressed="${i === bShot}"><img loading="lazy" src="${src}" alt=""></button>`).join('');
+      bThumbs.innerHTML = list.map((src, i) => `<button type="button" data-build-shot="${i}" aria-label="${tx(`Photo ${i + 1} of ${list.length}`, `Фото ${i + 1} из ${list.length}`)}" aria-pressed="${i === bShot}">${picture(src, '160px')}</button>`).join('');
     };
     bThumbs.addEventListener('click', e => { const b = e.target.closest('[data-build-shot]'); if (b) { bShot = +b.dataset.buildShot; bShow(); } });
     photoEl.addEventListener('click', () => {
@@ -870,7 +887,7 @@
     const topicsEl = $('[data-chat-topics]', chat), langsEl = $('[data-chat-langs]', chat);
     const smallScreen = matchMedia('(max-width: 520px)');
     const wa = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-    const avail = () => ($('[data-total-avail]') || {}).textContent || '154';
+    const avail = () => ($('[data-total-avail]') || {}).textContent || '153';
     const ICONS = {
       sizes: 'M3 20V9l9-6 9 6v11M9 20v-6h6v6', avail: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', plan: 'M3 6h18v13H3zM3 10h18M7 15h4', price: 'M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01',
       amen: 'M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2',
